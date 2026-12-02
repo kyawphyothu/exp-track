@@ -1,14 +1,10 @@
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
 import { DatabaseProvider } from "@/context/DatabaseContext";
 import "@/global.css";
+import "@/web-theme"; // resolves web-theme.web.css on web, web-theme.css on native
 import { useColorScheme } from "@/hooks/useColorScheme";
-import {
-  DarkTheme,
-  DefaultTheme,
-  ThemeProvider,
-} from "@react-navigation/native";
 import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
 

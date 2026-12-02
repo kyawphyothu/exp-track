@@ -128,7 +128,7 @@ export default function AddAccount() {
       <View className="gap-2">
         <View className="flex-row items-center gap-4">
           <Text className="text-lg font-medium w-24">Name</Text>
-          <Input variant="outline" size="md" className="flex-1">
+          <Input className="flex-1">
             <InputField
               placeholder="Enter account name"
               value={name}
@@ -144,7 +144,7 @@ export default function AddAccount() {
       {/* Balance */}
       <View className="flex-row items-center gap-4">
         <Text className="text-lg font-medium w-24">Balance</Text>
-        <Input variant="outline" size="md" className="flex-1">
+        <Input className="flex-1">
           <InputField
             placeholder="Enter balance"
             value={String(balance)}
@@ -205,7 +205,7 @@ export default function AddAccount() {
             {currenciesDB.map((curr) => (
               <Button
                 key={curr.id}
-                variant={currencyId?.id === curr.id ? "solid" : "outline"}
+                variant={currencyId?.id === curr.id ? "default" : "outline"}
                 size="sm"
                 onPress={() => setCurrencyId(curr)}
               >

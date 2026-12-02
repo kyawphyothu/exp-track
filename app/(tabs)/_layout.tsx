@@ -59,7 +59,6 @@ export default function TabLayout() {
               <Button
                 size="sm"
                 variant="outline"
-                action="primary"
                 onPress={() => router.push("/add-account/page")}
               >
                 <MaterialIcons name="add" size={20} color="black" />
@@ -149,7 +148,6 @@ export default function TabLayout() {
               <Button
                 size="sm"
                 variant="outline"
-                action="primary"
                 onPress={() => router.push("/account-category/page")}
               >
                 <MaterialIcons name="add" size={20} color="black" />
@@ -187,7 +185,6 @@ export default function TabLayout() {
               <Button
                 size="sm"
                 variant="outline"
-                action="primary"
                 onPress={() => router.push("/currency-list/page")}
               >
                 <MaterialIcons name="add" size={20} color="black" />
@@ -220,7 +217,7 @@ export default function TabLayout() {
         isDisabled={false}
         isPressed={true}
       >
-        <FabIcon className="color-white" size="xl" as={AddIcon} />
+        <FabIcon className="color-white" size="lg" as={AddIcon} />
       </Fab>
     </SafeAreaView>
   );

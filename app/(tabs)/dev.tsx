@@ -155,7 +155,7 @@ export default function DevScreen(){
         {
           currencies.length < 1 ? (
             <Box>
-              <Text className="text-warning-500">No currencies Data.</Text>
+              <Text className="text-amber-500">No currencies Data.</Text>
             </Box>
           ) : (
             <>
@@ -172,7 +172,7 @@ export default function DevScreen(){
         {
           incomes.length < 1 ? (
             <Box>
-              <Text className="text-warning-500">No income Data.</Text>
+              <Text className="text-amber-500">No income Data.</Text>
             </Box>
           ) : (
             <>
@@ -186,14 +186,14 @@ export default function DevScreen(){
             </>
           )
         }
-        <Button variant="solid" size="md" action="negative" onPress={() => {
+        <Button variant="destructive" onPress={() => {
           console.log("Reset")
           resetDatabase();
         }}>
           <ButtonText>Reset</ButtonText>
         </Button>
         <Button
-          action="secondary"
+          variant="secondary"
           onPress={() => {
             seedAdditionalData();
           }}

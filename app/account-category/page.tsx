@@ -49,8 +49,6 @@ export default function AddAccountCategory() {
     <View className="flex-col gap-4 p-4">
       <View>
         <Input
-          variant="underlined"
-          size="md"
           isDisabled={isSubmitting}
           isReadOnly={false}
         >
@@ -70,9 +68,6 @@ export default function AddAccountCategory() {
       </View>
 
       <Button
-        size="md"
-        variant="solid"
-        action="primary"
         onPress={onSubmit}
         isDisabled={isSubmitting || !name.trim()}
       >

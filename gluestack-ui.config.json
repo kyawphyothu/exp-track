@@ -1,6 +1,6 @@
 {
   "tailwind": {
-    "config": "tailwind.config.js",
+    "config": "",
     "css": "global.css"
   },
   "app": {

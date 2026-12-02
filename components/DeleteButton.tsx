@@ -46,7 +46,7 @@ const DeleteButton = ({
         <AlertDialogBackdrop />
         <AlertDialogContent className="w-full gap-2 items-center">
           <Box className="rounded-full h-[52px] w-[52px] bg-background-error items-center justify-center">
-            <Icon as={TrashIcon} size="lg" className="stroke-error-500" />
+            <Icon as={TrashIcon} size="lg" className="stroke-destructive" />
           </Box>
           <AlertDialogHeader className="mb-2">
             <Heading size="md">Delete {type}?</Heading>
@@ -60,7 +60,7 @@ const DeleteButton = ({
           <AlertDialogFooter className="mt-5">
             <Button
               size="sm"
-              action="negative"
+              variant="destructive"
               onPress={() => {
                 deleteRecord(db, item, table, setShowAlertDialog);
               }}
@@ -70,7 +70,6 @@ const DeleteButton = ({
             </Button>
             <Button
               variant="outline"
-              action="secondary"
               onPress={handleClose}
               size="sm"
               className="px-[30px]"
