@@ -1,6 +1,6 @@
 # Architecture
 
-BillFly is an offline, single-user expense tracker for Android. All data lives in one SQLite file on the phone. There is no server and no account. The only network access is receipt scanning, which sends a photo to the Claude API when the user asks for it.
+BillFly is an offline, single-user expense tracker for Android. All data lives in one SQLite file on the phone. There is no server and no account. The only network access is receipt scanning, which sends a photo to the Claude or Gemini API when the user asks for it.
 
 ## Layers
 
@@ -135,11 +135,13 @@ A budget is a monthly limit for one expense category in one currency. Spending i
 
 1. The camera icon in the Overview and Entries headers opens `/scan`. `pick-photo.ts` uses expo-image-picker for the camera or the system photo picker.
 2. `prepare-image.ts` shrinks the photo to at most 1568 px on the long edge and re-encodes it as JPEG.
-3. `read-receipt.ts` sends it to the Claude Messages API (`claude-haiku-5-5`, effort `low`, chosen for cost) with the official `@anthropic-ai/sdk`. Structured outputs (`receipt-schema.ts`, zod) force the reply into `{ isReceipt, kind, total, currencyCode, date, merchant, categoryName }`. The prompt lists the user's currencies and category names. Haiku has no server-side refusal fallback, so a refusal shows "This photo couldn't be read".
+3. `read-receipt.ts` reads the `scanProvider` setting (`claude` by default, or `gemini`) and sends the photo with that provider's key. Both use the same instructions (`receipt-prompt.ts`, which lists the user's currencies and category names) and structured output from the same zod schema (`receipt-schema.ts`), so the reply is always `{ isReceipt, kind, total, currencyCode, date, merchant, categoryName }`.
+   - `read-with-claude.ts`: Claude Messages API through the official `@anthropic-ai/sdk`, `claude-haiku-5-5` at effort `low`, chosen for cost. Haiku has no server-side refusal fallback, so a refusal shows "This photo couldn't be read".
+   - `read-with-gemini.ts`: the Gemini Interactions API (`POST /v1beta/interactions`) with plain `fetch`, no SDK. Model `gemini-3.5-flash-lite` (free tier), `thinking_level: "minimal"`, `store: false`. The schema goes over as `z.toJSONSchema(receiptSchema)`. The reply text comes from the last `model_output` step and is checked against the schema again; anything unexpected shows "Couldn't read the receipt".
 4. `map-receipt.ts` (pure, tested) matches the reply to an active account in that currency and a category by name, rounds the amount to the currency's decimals, and falls back to today for a missing or future date.
 5. The screen replaces itself with `/transaction/new` prefilled with those values and `source=scan`, which shows a reminder to check them. Nothing is saved until the user taps Save.
 
-The API key is the user's own. `api-key-store.ts` keeps it in expo-secure-store (Android Keystore), never in SQLite, so backups and exports can't contain it. `scan-errors.ts` maps API errors to plain messages (out of credit, rejected key, no model access) and shows the API's own reason for anything else; it also refuses Claude subscription tokens and admin keys at save time.
+Keys are the user's own, one per provider. `scan-settings-store.ts` keeps them in expo-secure-store (Android Keystore), never in SQLite, so backups and exports can't contain them. Claude's entry is still `anthropic-api-key`, so keys saved before Gemini support keep working. The provider choice is an ordinary setting and does go into backups. `geminiError` in `read-with-gemini.ts` maps Gemini failures (rejected key, free limit used up, blocked photo, service down) and quotes Google's message for anything else. `scan-errors.ts` maps Claude API errors to plain messages (out of credit, rejected key, no model access) and shows the API's own reason for anything else; it also refuses Claude subscription tokens and admin keys at save time.
 
 ## Theming
 
@@ -154,4 +156,4 @@ expo-router with typed routes. Five tabs (Overview, Entries, Reports, Accounts, 
 
 ## Testing
 
-`npm test` runs Jest (jest-expo preset) on pure logic: money parsing and formatting, dates, recurrence, CSV, balance math, the backup format and receipt mapping. Screens and SQL are checked by running the app.
+`npm test` runs Jest (jest-expo preset) on pure logic: money parsing and formatting, dates, recurrence, CSV, balance math, the backup format, receipt mapping, and the scan request, reply and error handling. Screens and SQL are checked by running the app.

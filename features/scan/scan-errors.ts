@@ -2,6 +2,8 @@ import Anthropic from "@anthropic-ai/sdk";
 
 import { UserError } from "@/lib/errors";
 
+import type { ScanProvider } from "./scan-provider";
+
 /** Turns an Anthropic SDK failure into a message that says what the user can do about it. */
 export function toScanError(e: unknown): Error {
   if (e instanceof Anthropic.APIConnectionError) {
@@ -32,8 +34,12 @@ export function toScanError(e: unknown): Error {
   return new UserError(`The scanning service turned this down: ${reason}`);
 }
 
-/** Why a pasted value can't be a usable API key, or null when it looks right. */
-export function keyFormatProblem(value: string): string | null {
+/** Why a pasted value can't be a usable key for this provider, or null when it looks right. */
+export function keyFormatProblem(provider: ScanProvider, value: string): string | null {
+  return provider === "claude" ? anthropicKeyProblem(value) : geminiKeyProblem(value);
+}
+
+function anthropicKeyProblem(value: string): string | null {
   if (value.startsWith("sk-ant-oat")) {
     return "That's a Claude subscription token, not an API key. Create an API key at console.anthropic.com.";
   }
@@ -42,6 +48,14 @@ export function keyFormatProblem(value: string): string | null {
   }
   if (!value.startsWith("sk-ant-api") || value.length < 20) {
     return 'That doesn\'t look like an Anthropic API key. They start with "sk-ant-api".';
+  }
+  return null;
+}
+
+function geminiKeyProblem(value: string): string | null {
+  if (value.startsWith("sk-")) return "That looks like an Anthropic or OpenAI key, not a Gemini key.";
+  if (value.length < 30 || /\s/.test(value)) {
+    return "That doesn't look like a Gemini API key. Copy the whole key from aistudio.google.com.";
   }
   return null;
 }

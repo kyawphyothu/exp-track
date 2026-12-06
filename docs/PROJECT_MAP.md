@@ -35,7 +35,7 @@ Where everything lives. For how it works, see `ARCHITECTURE.md`.
 | `currencies/index.tsx`, `currencies/add.tsx` | Currencies in use; add from the catalog |
 | `backup.tsx` | CSV export, backup, restore |
 | `scan.tsx` | Take or choose a receipt photo and read it |
-| `scan-settings.tsx` | Save or remove the Anthropic API key |
+| `scan-settings.tsx` | Pick Claude or Gemini and save or remove its API key |
 | `+not-found.tsx` | Unknown links |
 
 ## `features/`: one folder per feature
@@ -53,7 +53,7 @@ Each feature follows the same shape where it applies: `queries.ts` (reads), `mut
 | `reports/` | Category breakdown and six-month trend queries, bar components. |
 | `backup/` | `backup-format.ts` (versioned zod schema), `export-data.ts` (CSV and JSON via share sheet), `restore-data.ts`. |
 | `settings/` | Key/value settings and the theme preference. |
-| `scan/` | Receipt scanning: `pick-photo.ts`, `prepare-image.ts`, `read-receipt.ts` (Claude API), `map-receipt.ts` (reply to form values), `scan-errors.ts` (API errors and key checks), `api-key-store.ts` (secure storage). |
+| `scan/` | Receipt scanning: `pick-photo.ts`, `prepare-image.ts`, `read-receipt.ts` (picks the provider), `read-with-claude.ts`, `read-with-gemini.ts`, `receipt-prompt.ts` (shared instructions), `map-receipt.ts` (reply to form values), `scan-errors.ts` (Claude errors and key checks), `scan-provider.ts` (provider names and labels), `scan-settings-store.ts` (provider setting and secure-storage keys). |
 | `overview/` | The home tab: this month's totals, budgets, upcoming recurring, latest entries. |
 
 ## `components/`

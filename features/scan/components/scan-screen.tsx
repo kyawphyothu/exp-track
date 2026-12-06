@@ -6,7 +6,8 @@ import { AppButton, AppText, EmptyState, ErrorState, LoadingState, Screen } from
 import { listAccounts } from "@/features/accounts/queries";
 import { errorMessage } from "@/lib/errors";
 
-import { getApiKey } from "../api-key-store";
+import { PROVIDERS, type ScanProvider } from "../scan-provider";
+import { getApiKey, getScanProvider } from "../scan-settings-store";
 import { pickPhoto, type PhotoSource } from "../pick-photo";
 import { scanReceipt } from "../scan-receipt";
 
@@ -14,15 +15,18 @@ type Phase = { status: "idle" } | { status: "reading" } | { status: "error"; mes
 
 export function ScanScreen() {
   const router = useRouter();
-  const [ready, setReady] = useState<{ hasKey: boolean; hasAccount: boolean } | null>(null);
+  const [ready, setReady] = useState<{ provider: ScanProvider; hasKey: boolean; hasAccount: boolean } | null>(null);
   const [phase, setPhase] = useState<Phase>({ status: "idle" });
 
   // Re-checked on focus so a key or account added in another screen is picked up on return.
   useFocusEffect(
     useCallback(() => {
-      Promise.all([getApiKey().catch(() => null), listAccounts().catch(() => [])]).then(([key, accounts]) =>
-        setReady({ hasKey: !!key, hasAccount: accounts.length > 0 }),
-      );
+      const check = async () => {
+        const provider = await getScanProvider().catch((): ScanProvider => "claude");
+        const [key, accounts] = await Promise.all([getApiKey(provider).catch(() => null), listAccounts().catch(() => [])]);
+        setReady({ provider, hasKey: !!key, hasAccount: accounts.length > 0 });
+      };
+      void check();
     }, []),
   );
 
@@ -74,7 +78,7 @@ export function ScanScreen() {
         <EmptyState
           icon="key"
           title="Scanning needs an API key"
-          message="BillFly uses Claude to read photos. Add your own Anthropic API key once and scanning is ready."
+          message={`BillFly is set to read photos with ${PROVIDERS[ready.provider].name}. Add your ${PROVIDERS[ready.provider].keyLabel} once and scanning is ready.`}
           action={{ label: "Set up scanning", onPress: () => router.push("/scan-settings") }}
         />
       </Screen>
@@ -97,7 +101,7 @@ export function ScanScreen() {
         <AppButton label="Choose from photos" icon="photo-library" variant="outline" onPress={() => scan("library")} />
       </View>
       <AppText tone="muted" variant="caption" className="mt-6">
-        The photo is sent to Anthropic to be read. Nothing else leaves this phone.
+        The photo is sent to {PROVIDERS[ready.provider].company} to be read. Nothing else leaves this phone.
       </AppText>
     </Screen>
   );

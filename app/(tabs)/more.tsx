@@ -44,7 +44,7 @@ export default function MoreScreen() {
 
       <SectionHeader title="About" />
       <AppText tone="muted">
-        BillFly {Constants.expoConfig?.version ?? ""}. Your data stays on this phone, except receipt photos you scan, which are sent to Anthropic to be read. Back up from Backup & export.
+        BillFly {Constants.expoConfig?.version ?? ""}. Your data stays on this phone, except receipt photos you scan, which are sent to Anthropic or Google to be read. Back up from Backup & export.
       </AppText>
 
       {__DEV__ ? (

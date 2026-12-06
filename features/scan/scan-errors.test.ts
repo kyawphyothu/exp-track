@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "@jest/globals";
 
+import { apiKeyName } from "./scan-provider";
 import { keyFormatProblem, toScanError } from "./scan-errors";
 
 function apiError(status: number, type: string, message: string) {
@@ -32,19 +33,42 @@ describe("toScanError", () => {
 });
 
 describe("keyFormatProblem", () => {
-  it("accepts a normal API key", () => {
-    expect(keyFormatProblem("sk-ant-api03-abcdefghijklmnopqrstuvwxyz")).toBeNull();
+  it("accepts a normal Anthropic API key", () => {
+    expect(keyFormatProblem("claude", "sk-ant-api03-abcdefghijklmnopqrstuvwxyz")).toBeNull();
   });
 
   it("rejects a Claude subscription token", () => {
-    expect(keyFormatProblem("sk-ant-oat01-abcdefghijklmnopqrstuvwxyz")).toMatch(/API key/);
+    expect(keyFormatProblem("claude", "sk-ant-oat01-abcdefghijklmnopqrstuvwxyz")).toMatch(/API key/);
   });
 
-  it("rejects an admin key", () => {
-    expect(keyFormatProblem("sk-ant-admin01-abcdefghijklmnopqrstuvwxyz")).toMatch(/admin/);
+  it("rejects an Anthropic admin key", () => {
+    expect(keyFormatProblem("claude", "sk-ant-admin01-abcdefghijklmnopqrstuvwxyz")).toMatch(/admin/);
   });
 
-  it("rejects text that isn't a key", () => {
-    expect(keyFormatProblem("hello")).toMatch(/sk-ant-api/);
+  it("rejects text that isn't an Anthropic key", () => {
+    expect(keyFormatProblem("claude", "hello")).toMatch(/sk-ant-api/);
+  });
+
+  it("accepts a Gemini key", () => {
+    expect(keyFormatProblem("gemini", "AIza" + "x".repeat(35))).toBeNull();
+  });
+
+  it("rejects an Anthropic key pasted as a Gemini key", () => {
+    expect(keyFormatProblem("gemini", "sk-ant-api03-abcdefghijklmnopqrstuvwxyz")).toMatch(/Gemini/);
+  });
+
+  it("rejects a Gemini key that is too short or has spaces", () => {
+    expect(keyFormatProblem("gemini", "short")).not.toBeNull();
+    expect(keyFormatProblem("gemini", "AIza" + "x".repeat(20) + " " + "y".repeat(10))).not.toBeNull();
+  });
+});
+
+describe("apiKeyName", () => {
+  it("keeps the Claude key where earlier versions saved it", () => {
+    expect(apiKeyName("claude")).toBe("anthropic-api-key");
+  });
+
+  it("stores the Gemini key separately", () => {
+    expect(apiKeyName("gemini")).toBe("gemini-api-key");
   });
 });
