@@ -1,5 +1,5 @@
 import { addDatabaseChangeListener } from "expo-sqlite";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export type TableName =
   | "currencies"
@@ -26,7 +26,10 @@ export function useLiveData<T>(fetcher: () => Promise<T>, tables: TableName[], d
   const [error, setError] = useState<Error>();
   const [isLoading, setIsLoading] = useState(true);
   const fetcherRef = useRef(fetcher);
-  fetcherRef.current = fetcher;
+  // Layout effects run before the effect below, so a re-run always uses the latest fetcher.
+  useLayoutEffect(() => {
+    fetcherRef.current = fetcher;
+  });
   const requestId = useRef(0);
 
   const run = useCallback(() => {
@@ -49,8 +52,15 @@ export function useLiveData<T>(fetcher: () => Promise<T>, tables: TableName[], d
 
   const tableKey = tables.join(",");
 
-  useEffect(() => {
+  // Back to loading when the inputs change, set during render rather than in the effect.
+  const inputs = [tableKey, ...deps];
+  const [lastInputs, setLastInputs] = useState(inputs);
+  if (inputs.length !== lastInputs.length || inputs.some((value, i) => !Object.is(value, lastInputs[i]))) {
+    setLastInputs(inputs);
     setIsLoading(true);
+  }
+
+  useEffect(() => {
     run();
     const watched = new Set(tableKey.split(","));
     let timer: ReturnType<typeof setTimeout> | undefined;

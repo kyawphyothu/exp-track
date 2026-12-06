@@ -6,7 +6,7 @@
     "start": "expo start",
     "android": "expo start --android",
     "android:release": "expo run:android --variant release",
-    "lint": "expo lint",
+    "lint": "expo lint app components constants db features lib theme",
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "db:generate": "drizzle-kit generate"

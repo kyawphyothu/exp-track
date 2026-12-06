@@ -34,7 +34,7 @@ export function BackupScreen() {
     <Screen scroll>
       <SectionHeader title="Export entries" className="pt-2" />
       <AppText tone="muted" className="mb-3">
-        A CSV file with every entry, for a spreadsheet. It can't be imported back.
+        A CSV file with every entry, for a spreadsheet. It can&apos;t be imported back.
       </AppText>
       <AppButton
         label="Export CSV"

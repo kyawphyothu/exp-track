@@ -37,13 +37,16 @@ export function ScanSettingsScreen() {
   const [draft, setDraft] = useState("");
   const [draftError, setDraftError] = useState<string>();
 
-  const load = () => {
-    setState({ status: "loading" });
+  const fetchSettings = () => {
     Promise.all([getScanProvider(), getApiKey("claude"), getApiKey("gemini")])
       .then(([provider, claude, gemini]) => setState({ status: "ready", provider, keys: { claude, gemini } }))
       .catch((error: unknown) => setState({ status: "error", error }));
   };
-  useEffect(load, []);
+  useEffect(fetchSettings, []);
+  const load = () => {
+    setState({ status: "loading" });
+    fetchSettings();
+  };
 
   if (state.status === "loading") return <LoadingState label="Loading" />;
   if (state.status === "error") return <ErrorState title="Couldn't read scan settings" error={state.error} onRetry={load} />;
@@ -130,7 +133,7 @@ export function ScanSettingsScreen() {
       />
       <AppButton label="Save key" onPress={save} disabled={!draft.trim()} className="mt-4" />
       <AppText tone="muted" variant="caption" className="mt-4">
-        Keys stay in this phone's secure storage. They are never put in backups or exports.
+        Keys stay in this phone&apos;s secure storage. They are never put in backups or exports.
       </AppText>
     </Screen>
   );

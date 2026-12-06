@@ -4,6 +4,9 @@ import { View } from "react-native";
 
 import { AppButton, AppText, ConfirmDialog, ErrorState, Icon, LoadingState, Screen } from "@/components/common";
 import type { TransactionKind } from "@/db/schema";
+import { useAccounts } from "@/features/accounts/use-accounts";
+import { pickDefault } from "@/features/settings/default-currency";
+import { useDefaultCurrencyCode } from "@/features/settings/use-default-currency";
 import { errorMessage } from "@/lib/errors";
 import { minorToInput } from "@/lib/money";
 import { notify } from "@/lib/notify";
@@ -27,10 +30,16 @@ export type NewTransactionParams = {
 
 export function NewTransactionScreen({ params }: { params: NewTransactionParams }) {
   const router = useRouter();
+  const accounts = useAccounts(false);
+  const defaultCode = useDefaultCurrencyCode();
+  // The form reads its starting values once, so wait for the default account before showing it.
+  if (!params.accountId && (accounts.isLoading || defaultCode.isLoading)) return <LoadingState label="Loading accounts" />;
+
+  const defaultAccount = pickDefault(accounts.data ?? [], defaultCode.data, (a) => a.currency.code);
   const initial: TransactionFormValues = {
     kind: params.kind ?? "expense",
     amount: params.amount ?? "",
-    accountId: params.accountId ?? null,
+    accountId: params.accountId ?? defaultAccount?.id ?? null,
     categoryId: params.categoryId ?? null,
     toAccountId: params.toAccountId ?? null,
     toAmount: "",

@@ -23,3 +23,15 @@ export async function getThemePreference(): Promise<ThemePreference> {
 export function setThemePreference(value: ThemePreference) {
   return setSetting("theme", value);
 }
+
+// Stored as a code, not an id, so it survives a restore that renumbers currencies.
+const DEFAULT_CURRENCY_SETTING = "defaultCurrency";
+export const FALLBACK_DEFAULT_CURRENCY = "VND";
+
+export async function getDefaultCurrencyCode(): Promise<string> {
+  return (await getSetting(DEFAULT_CURRENCY_SETTING)) ?? FALLBACK_DEFAULT_CURRENCY;
+}
+
+export function setDefaultCurrencyCode(code: string) {
+  return setSetting(DEFAULT_CURRENCY_SETTING, code);
+}

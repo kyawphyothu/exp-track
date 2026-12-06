@@ -2,6 +2,8 @@ import { useRouter } from "expo-router";
 
 import { ErrorState, LoadingState, Screen } from "@/components/common";
 import { useCurrencies } from "@/features/currencies/use-currencies";
+import { pickDefault } from "@/features/settings/default-currency";
+import { useDefaultCurrencyCode } from "@/features/settings/use-default-currency";
 import { useLiveData } from "@/db/use-live-data";
 import { minorToInput } from "@/lib/money";
 import { notify } from "@/lib/notify";
@@ -14,14 +16,15 @@ import { AccountForm } from "./account-form";
 export function NewAccountScreen() {
   const router = useRouter();
   const { data: currencies, isLoading } = useCurrencies();
-  if (isLoading) return <LoadingState label="Loading currencies" />;
+  const defaultCode = useDefaultCurrencyCode();
+  if (isLoading || defaultCode.isLoading) return <LoadingState label="Loading currencies" />;
   return (
     <Screen scroll>
       <AccountForm
         initial={{
           name: "",
           type: "cash",
-          currencyId: currencies?.[0]?.id ?? 0,
+          currencyId: pickDefault(currencies ?? [], defaultCode.data, (c) => c.code)?.id ?? 0,
           openingBalance: "",
           openingOwed: false,
           note: "",

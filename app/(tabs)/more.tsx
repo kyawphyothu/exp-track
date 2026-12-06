@@ -7,6 +7,7 @@ import { AppText, ConfirmDialog, ListRow, Screen, SectionHeader, type IconName }
 import { resetAllData } from "@/db/reset-data";
 import { loadSampleData } from "@/db/sample-data";
 import { AppearanceControl } from "@/features/settings/components/appearance-control";
+import { DefaultCurrencyControl } from "@/features/settings/components/default-currency-control";
 import { errorMessage } from "@/lib/errors";
 import { notify } from "@/lib/notify";
 
@@ -41,6 +42,9 @@ export default function MoreScreen() {
 
       <SectionHeader title="Appearance" />
       <AppearanceControl />
+
+      <SectionHeader title="Currency" />
+      <DefaultCurrencyControl />
 
       <SectionHeader title="About" />
       <AppText tone="muted">

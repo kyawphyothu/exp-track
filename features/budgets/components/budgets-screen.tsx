@@ -26,7 +26,7 @@ export function BudgetsScreen() {
           <View className="pt-2 pb-2">
             <MonthStepper month={month} onChange={setMonth} />
             <AppText tone="muted" className="mt-1">
-              Monthly limits per category. Spending counts expenses in the budget's currency.
+              Monthly limits per category. Spending counts expenses in the budget&apos;s currency.
             </AppText>
           </View>
         }

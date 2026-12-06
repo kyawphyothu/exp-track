@@ -14,6 +14,8 @@ import {
   SegmentedControl,
   TotalRow,
 } from "@/components/common";
+import { defaultFirst } from "@/features/settings/default-currency";
+import { useDefaultCurrencyCode } from "@/features/settings/use-default-currency";
 import { formatMonth, startOfMonth } from "@/lib/dates";
 
 import type { ReportKind } from "../queries";
@@ -33,12 +35,13 @@ export function ReportsScreen() {
   const [pickedCurrencyId, setPickedCurrencyId] = useState<number | null>(null);
 
   const currencies = useReportCurrencies();
-  const list = currencies.data ?? [];
+  const defaultCode = useDefaultCurrencyCode();
+  const list = defaultFirst(currencies.data ?? [], defaultCode.data);
   const currency = list.find((c) => c.id === pickedCurrencyId) ?? list[0] ?? null;
   const breakdown = useCategoryBreakdown(month, kind, currency?.id ?? null);
   const flows = useMonthlyFlows(month, currency?.id ?? null);
 
-  if (currencies.isLoading) return <LoadingState label="Loading reports" />;
+  if (currencies.isLoading || defaultCode.isLoading) return <LoadingState label="Loading reports" />;
   if (currencies.error) return <ErrorState title="Couldn't load reports" error={currencies.error} onRetry={currencies.reload} />;
   if (!currency) {
     return (

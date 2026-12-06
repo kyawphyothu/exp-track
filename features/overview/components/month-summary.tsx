@@ -5,6 +5,9 @@ import { splitTotals } from "@/features/transactions/components/month-totals";
 import type { TransactionView } from "@/features/transactions/queries";
 import type { CurrencyInfo } from "@/features/accounts/queries";
 
+import { spendingByCategory } from "../category-split";
+import { SpendingDonut } from "./spending-donut";
+
 type Line = { currency: CurrencyInfo; spent: number; earned: number };
 
 function linesByCurrency(rows: TransactionView[]): Line[] {
@@ -46,6 +49,7 @@ export function MonthSummary({ rows, monthLabel }: { rows: TransactionView[]; mo
             <AppText tone="muted">Left over</AppText>
             <AmountText minor={line.earned - line.spent} currency={line.currency} signed variant="heading" />
           </View>
+          <SpendingDonut slices={spendingByCategory(rows, line.currency.id)} currency={line.currency} />
         </View>
       ))}
     </View>
