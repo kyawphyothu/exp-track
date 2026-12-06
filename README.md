@@ -1,50 +1,77 @@
-# Welcome to your Expo app 👋
+# Ledger
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A personal expense tracker for Android. It keeps every account, expense, income and transfer in a ledger on your phone. No sign-up, no server, no ads.
 
-## Get started
+## What it does
 
-1. Install dependencies
+- **Entries**: record expenses, income and transfers between your accounts, with category, date and note. Edit or delete any entry; balances update everywhere.
+- **Accounts**: cash, bank, card, e-wallet, savings. Each has its own currency and opening balance. Balances are always calculated from the entries, so they never drift. Archive an account once it's empty; its history stays.
+- **Several currencies**: every total is shown per currency. Nothing is converted behind your back. Transfers between currencies record both the amount sent and the amount received.
+- **Budgets**: a monthly limit per category, with what's left for the month.
+- **Recurring entries**: rent, salary, phone plans. Due entries are added when you open the app, including any you missed while it was closed.
+- **Reports**: where the money went (or came from) each month by category, and the last six months of earned against spent.
+- **Backup and export**: export entries to CSV for a spreadsheet, save a full backup file, and restore it on a new phone.
+- **Light and dark**: follows the system, or pick one in More.
 
-   ```bash
-   npm install
-   ```
+## Tech
 
-2. Start the app
+Expo SDK 58 and React Native, expo-router, SQLite through expo-sqlite and Drizzle ORM, NativeWind with a restyled gluestack-ui kit, react-hook-form with zod.
 
-   ```bash
-   npx expo start
-   ```
+## Run it
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+You need Node.js 20+ and either an Android phone with [Expo Go](https://expo.dev/go) or an Android emulator.
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+```bash
+npm start
+```
 
-## Learn more
+Press `a` to open it on a running emulator, or scan the QR code with Expo Go on your phone.
 
-To learn more about developing your project with Expo, look at the following resources:
+In development builds, More has a "Load sample data" row that fills the app with three months of example entries.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Install it as an app
 
-## Join the community
+Expo Go is for development. To keep Ledger on your phone, build an APK.
 
-Join our community of developers creating universal apps.
+**With EAS (no Android toolchain needed):** create a free Expo account, then:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx eas-cli build --platform android --profile preview
+```
+
+When it finishes, open the link on your phone and install the APK.
+
+**On your own machine:** needs JDK 17 and the Android SDK (Android Studio installs it). With a phone connected over USB or an emulator running:
+
+```bash
+npm run android:release
+```
+
+The app icon and splash image are still the Expo placeholders. Replace `assets/images/icon.png`, `adaptive-icon.png` and `splash-icon.png` before building if you want your own.
+
+## Your data
+
+Everything is stored in `ledger.db` inside the app's private storage. Uninstalling the app deletes it. Save a backup from **More → Backup & export** and keep the file somewhere safe (Drive, email to yourself). Restoring replaces everything in the app with the backup's contents.
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm start` | Start the Expo dev server |
+| `npm run android` | Start the dev server and open Android |
+| `npm run android:release` | Build and install a release APK locally |
+| `npm run typecheck` | TypeScript check |
+| `npm run lint` | ESLint |
+| `npm test` | Unit tests |
+| `npm run db:generate` | Generate a migration after editing `db/schema.ts` |
+
+## Docs
+
+- [Project map](docs/PROJECT_MAP.md): where everything lives
+- [Architecture](docs/ARCHITECTURE.md): data flow, balances, recurring engine, backup format, theming
+- [Coding guidelines](docs/CODING_GUIDELINES.md): conventions for changes
+- [AGENTS.md](AGENTS.md): instructions for coding agents

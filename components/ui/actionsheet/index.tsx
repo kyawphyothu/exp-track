@@ -65,15 +65,15 @@ export const UIActionsheet = createActionsheet({
 const actionsheetStyle = tva({ base: 'w-full h-full web:pointer-events-none' });
 
 const actionsheetContentStyle = tva({
-  base: 'items-center rounded-t-lg p-4 bg-background web:pointer-events-auto web:select-none border-t border-border dark:border-border/10 max-h-[80vh] pb-safe',
+  base: 'items-center rounded-t-[10px] px-2 pt-2 pb-safe bg-card border-t border-border max-h-[80%]',
 });
 
 const actionsheetItemStyle = tva({
-  base: 'w-full flex-row items-center p-3 rounded-sm data-[disabled=true]:opacity-40 data-[disabled=true]:web:pointer-events-auto data-[disabled=true]:web:cursor-not-allowed data-[hover=true]:bg-accent data-[active=true]:bg-accent data-[focus=true]:bg-accent web:data-[focus-visible=true]:bg-accent gap-2',
+  base: 'w-full flex-row items-center min-h-12 px-4 rounded-md data-[disabled=true]:opacity-40 data-[active=true]:bg-accent data-[focus=true]:bg-accent gap-3',
 });
 
 const actionsheetItemTextStyle = tva({
-  base: 'text-foreground font-normal text-sm',
+  base: 'text-foreground text-base',
   variants: {
     isTruncated: {
       true: '',
@@ -91,11 +91,11 @@ const actionsheetItemTextStyle = tva({
 });
 
 const actionsheetDragIndicatorStyle = tva({
-  base: 'w-[100px] h-2 bg-muted rounded-full',
+  base: 'w-10 h-1 bg-input rounded-full',
 });
 
 const actionsheetDragIndicatorWrapperStyle = tva({
-  base: 'w-full py-1 items-center',
+  base: 'w-full py-2 items-center',
 });
 
 const actionsheetBackdropStyle = tva({

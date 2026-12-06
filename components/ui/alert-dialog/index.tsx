@@ -6,14 +6,12 @@ import {
   useStyleContext,
   withStyleContext,
 } from '@gluestack-ui/utils/nativewind-utils';
-import { styled } from 'nativewind';
 import React from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   FadeIn,
-  FadeOut,
-  ZoomIn
+  FadeOut
 } from 'react-native-reanimated';
 
 const SCOPE = 'ALERT_DIALOG';
@@ -23,7 +21,6 @@ const RootComponent = withStyleContext(View, SCOPE);
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 const AnimatedView = Animated.createAnimatedComponent(View);
 
-const StyledAnimatedPressable = styled(AnimatedPressable, { className: 'style' });
 
 const UIAccessibleAlertDialog = createAlertDialog({
   Root: RootComponent,
@@ -32,7 +29,7 @@ const UIAccessibleAlertDialog = createAlertDialog({
   CloseButton: Pressable,
   Header: View,
   Footer: View,
-  Backdrop: StyledAnimatedPressable,
+  Backdrop: AnimatedPressable,
 });
 
 const alertDialogStyle = tva({
@@ -49,7 +46,7 @@ const alertDialogStyle = tva({
 });
 
 const alertDialogContentStyle = tva({
-  base: 'bg-background rounded-lg overflow-hidden border border-border p-6',
+  base: 'bg-card rounded-[10px] overflow-hidden border border-border p-5 w-[88%] max-w-[420px]',
   parentVariants: {
     size: {
       xs: 'w-[60%] max-w-[360px]',
@@ -74,10 +71,6 @@ const alertDialogFooterStyle = tva({
 });
 
 const alertDialogBodyStyle = tva({ base: '' });
-
-const alertDialogBackdropStyle = tva({
-  base: 'absolute left-0 top-0 right-0 bottom-0 bg-[#000]/50 web:cursor-default',
-});
 
 type IAlertDialogProps = React.ComponentPropsWithoutRef<
   typeof UIAccessibleAlertDialog
@@ -109,10 +102,7 @@ type IAlertDialogBodyProps = React.ComponentPropsWithoutRef<
 > &
   VariantProps<typeof alertDialogBodyStyle>;
 
-type IAlertDialogBackdropProps = React.ComponentPropsWithoutRef<
-  typeof UIAccessibleAlertDialog.Backdrop
-> &
-  VariantProps<typeof alertDialogBackdropStyle> & { className?: string };
+type IAlertDialogBackdropProps = React.ComponentPropsWithoutRef<typeof UIAccessibleAlertDialog.Backdrop>;
 
 const AlertDialog = React.forwardRef<
   React.ComponentRef<typeof UIAccessibleAlertDialog>,
@@ -138,11 +128,8 @@ const AlertDialogContent = React.forwardRef<
   return (
     <UIAccessibleAlertDialog.Content
       pointerEvents="auto"
-      entering={ZoomIn.duration(200).withInitialValues({
-        transform: [{ scale: 0.9 }],
-        opacity: 0,
-      })}
-      exiting={FadeOut.duration(200)}
+      entering={FadeIn.duration(150)}
+      exiting={FadeOut.duration(150)}
       ref={ref}
       {...props}
       className={alertDialogContentStyle({
@@ -219,18 +206,21 @@ const AlertDialogBody = React.forwardRef<
 const AlertDialogBackdrop = React.forwardRef<
   React.ComponentRef<typeof UIAccessibleAlertDialog.Backdrop>,
   IAlertDialogBackdropProps
->(function AlertDialogBackdrop({ className, ...props }, ref) {
+>(function AlertDialogBackdrop(props, ref) {
   return (
     <UIAccessibleAlertDialog.Backdrop
       ref={ref}
       {...props}
       entering={FadeIn.duration(200).easing(Easing.linear)}
       exiting={FadeOut.duration(200).easing(Easing.linear)}
-      className={alertDialogBackdropStyle({
-        class: className,
-      })}
+      // Reanimated components do not take className here, so the scrim is a plain style.
+      style={backdropStyle.scrim}
     />
   );
+});
+
+const backdropStyle = StyleSheet.create({
+  scrim: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(0,0,0,0.5)' },
 });
 
 AlertDialog.displayName = 'AlertDialog';

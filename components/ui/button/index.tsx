@@ -23,44 +23,40 @@ const UIButton = createButton({
   Icon: StyledUIIcon,
 });
 const buttonStyle = tva({
-  base: 'rounded-md flex-row items-center justify-center data-[focus-visible=true]:web:outline-none data-[focus-visible=true]:web:ring-2 data-[disabled=true]:opacity-40 gap-2 h-fit',
+  base: 'rounded-md flex-row items-center justify-center data-[disabled=true]:opacity-40 gap-2',
   variants: {
     variant: {
-      default:
-        'bg-primary data-[hover=true]:bg-primary/90 data-[active=true]:bg-primary/90',
-      destructive:
-        'bg-destructive data-[hover=true]:bg-destructive/90 data-[active=true]:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
-      outline:
-        'border border-border bg-background shadow-xs data-[hover=true]:bg-accent data-[active=true]:bg-accent dark:bg-input/[0.045] dark:border-border/90 dark:data-[hover=true]:bg-input/[0.075] dark:data-[active=true]:bg-input/[0.075]',
-      secondary:
-        'bg-secondary text-secondary-foreground data-[hover=true]:bg-secondary/80 data-[active=true]:bg-secondary/80',
-      ghost: 'data-[hover=true]:bg-accent data-[active=true]:bg-accent dark:data-[hover=true]:bg-accent/50 dark:data-[active=true]:bg-accent/50',
-      link: 'text-primary underline-offset-4 data-[hover=true]:underline data-[active=true]:underline',
+      default: 'bg-primary data-[active=true]:opacity-80',
+      destructive: 'bg-destructive data-[active=true]:opacity-80',
+      outline: 'border border-input bg-card data-[active=true]:bg-accent',
+      secondary: 'bg-secondary data-[active=true]:bg-accent',
+      ghost: 'data-[active=true]:bg-accent',
+      link: 'data-[active=true]:opacity-70',
     },
     size: {
-      default: 'px-4 py-2',
-      sm: 'min-h-8 rounded-md px-3 text-xs',
-      lg: 'min-h-10 rounded-md px-8',
-      icon: 'min-h-9 min-w-9',
+      default: 'min-h-12 px-4',
+      sm: 'min-h-12 px-3',
+      lg: 'min-h-14 px-6',
+      icon: 'min-h-12 min-w-12',
     },
   },
 });
 const buttonTextStyle = tva({
-  base: 'web:select-none font-sans',
+  base: '',
   parentVariants: {
     variant: {
       default: 'text-primary-foreground',
-      destructive: 'text-white',
-      outline: 'text-foreground data-[hover=true]:text-accent-foreground data-[active=true]:text-accent-foreground',
+      destructive: 'text-destructive-foreground',
+      outline: 'text-foreground',
       secondary: 'text-secondary-foreground',
-      ghost: 'text-foreground ',
-      link: 'text-primary data-[hover=true]:underline data-[active=true]:underline',
+      ghost: 'text-foreground',
+      link: 'text-primary underline',
     },
     size: {
-      default: 'text-sm',
-      sm: 'text-xs',
-      lg: 'text-sm',
-      icon: 'text-sm',
+      default: 'text-base',
+      sm: 'text-sm',
+      lg: 'text-base',
+      icon: 'text-base',
     },
   },
 });
@@ -82,12 +78,10 @@ const buttonIconStyle = tva({
   parentVariants: {
     variant: {
       default: 'text-primary-foreground',
-      destructive: 'text-white',
-      outline:
-        'text-foreground data-[hover=true]:text-accent-foreground data-[active=true]:text-accent-foreground',
+      destructive: 'text-destructive-foreground',
+      outline: 'text-foreground',
       secondary: 'text-secondary-foreground',
-      ghost:
-        'text-foreground data-[hover=true]:text-accent-foreground data-[active=true]:text-accent-foreground',
+      ghost: 'text-foreground',
       link: 'text-primary',
     },
     size: {

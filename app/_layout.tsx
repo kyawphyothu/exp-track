@@ -1,85 +1,85 @@
-import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
-import { DatabaseProvider } from "@/context/DatabaseContext";
-import "@/global.css";
-import "@/web-theme"; // resolves web-theme.web.css on web, web-theme.css on native
-import { useColorScheme } from "@/hooks/useColorScheme";
-import { useFonts } from "expo-font";
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
+import "../global.css";
+
+import {
+  IBMPlexSans_400Regular,
+  IBMPlexSans_500Medium,
+  IBMPlexSans_600SemiBold,
+  useFonts,
+} from "@expo-google-fonts/ibm-plex-sans";
+import { SourceSerif4_600SemiBold } from "@expo-google-fonts/source-serif-4";
+import { Stack, ThemeProvider } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import "react-native-reanimated";
+import { useEffect } from "react";
+
+import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
+import { DatabaseProvider } from "@/db/database-provider";
+import { useRecurringRunner } from "@/features/recurring/use-recurring-runner";
+import { useThemePreference } from "@/features/settings/use-theme-preference";
+import { fonts, navigationTheme, palette } from "@/theme/tokens";
+import { useScheme } from "@/theme/use-palette";
+
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  return (
-    <AppLayout>
-      <Stack>
-        {/* Tabs */}
-        <Stack.Screen name="(tabs)" options={{ headerShown: false, contentStyle: {backgroundColor: "white"} }} />
-
-        {/* Currency list */}
-        <Stack.Screen
-          name="currency-list/page"
-          options={{
-            title: "Currency Lists",
-            headerTitleAlign: "center",
-          }}
-        />
-
-        {/* Add account */}
-        <Stack.Screen
-          name="add-account/page"
-          options={{
-            title: "Add account",
-          }}
-        />
-
-        {/* Account category */}
-        <Stack.Screen
-          name="account-category/page"
-          options={{
-            title: "Account Category",
-            contentStyle: { padding: 20 },
-          }}
-        />
-
-        {/* Account category by ID */}
-        <Stack.Screen
-          name="account-category/[id]/page"
-          options={{
-            title: "Account Category",
-            contentStyle: { padding: 20 },
-          }}
-        />
-
-        {/* 404 */}
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-
-      {/* FAB */}
-    </AppLayout>
-  );
-}
-
-function AppLayout({ children }: { children: React.ReactNode }) {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
+  const [loaded, error] = useFonts({
+    IBMPlexSans_400Regular,
+    IBMPlexSans_500Medium,
+    IBMPlexSans_600SemiBold,
+    SourceSerif4_600SemiBold,
   });
 
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
+  useEffect(() => {
+    if (loaded || error) SplashScreen.hideAsync();
+  }, [loaded, error]);
+
+  // A font failure falls back to the system font rather than blocking the app.
+  if (!loaded && !error) return null;
 
   return (
     <DatabaseProvider>
-      <GluestackUIProvider>
-        <ThemeProvider
-          value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-        >
-          {children}
-        </ThemeProvider>
-      </GluestackUIProvider>
+      <App />
     </DatabaseProvider>
+  );
+}
+
+function App() {
+  const preference = useThemePreference();
+  const scheme = useScheme();
+  useRecurringRunner();
+
+  return (
+    <GluestackUIProvider mode={preference}>
+      <ThemeProvider value={navigationTheme(scheme)}>
+        <Stack
+          screenOptions={{
+            headerShadowVisible: false,
+            headerTitleStyle: { fontFamily: fonts.serif },
+            contentStyle: { backgroundColor: palette[scheme].background },
+          }}
+        >
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="transaction/new" options={{ title: "New entry", presentation: "modal" }} />
+          <Stack.Screen name="transaction/[id]" options={{ title: "Edit entry", presentation: "modal" }} />
+          <Stack.Screen name="account/new" options={{ title: "New account", presentation: "modal" }} />
+          <Stack.Screen name="account/[id]/index" options={{ title: "Account" }} />
+          <Stack.Screen name="account/[id]/edit" options={{ title: "Edit account", presentation: "modal" }} />
+          <Stack.Screen name="archived-accounts" options={{ title: "Archived accounts" }} />
+          <Stack.Screen name="categories/index" options={{ title: "Categories" }} />
+          <Stack.Screen name="categories/new" options={{ title: "New category", presentation: "modal" }} />
+          <Stack.Screen name="categories/[id]" options={{ title: "Edit category", presentation: "modal" }} />
+          <Stack.Screen name="budgets/index" options={{ title: "Budgets" }} />
+          <Stack.Screen name="budgets/[id]" options={{ title: "Budget", presentation: "modal" }} />
+          <Stack.Screen name="recurring/index" options={{ title: "Recurring" }} />
+          <Stack.Screen name="recurring/new" options={{ title: "New recurring entry", presentation: "modal" }} />
+          <Stack.Screen name="recurring/[id]" options={{ title: "Edit recurring entry", presentation: "modal" }} />
+          <Stack.Screen name="currencies/index" options={{ title: "Currencies" }} />
+          <Stack.Screen name="currencies/add" options={{ title: "Add currency", presentation: "modal" }} />
+          <Stack.Screen name="backup" options={{ title: "Backup & export" }} />
+          <Stack.Screen name="+not-found" options={{ title: "Not found" }} />
+        </Stack>
+        <StatusBar style={scheme === "dark" ? "light" : "dark"} />
+      </ThemeProvider>
+    </GluestackUIProvider>
   );
 }
