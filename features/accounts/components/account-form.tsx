@@ -4,7 +4,14 @@ import { useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { View } from "react-native";
 
-import { AppButton, AppText, MoneyInput, SelectField, SwitchRow, TextField } from "@/components/common";
+import {
+  AppButton,
+  AppText,
+  MoneyInput,
+  SelectField,
+  SwitchRow,
+  TextField,
+} from "@/components/common";
 import { ACCOUNT_TYPES } from "@/db/schema";
 import { useCurrencies } from "@/features/currencies/use-currencies";
 import { errorMessage } from "@/lib/errors";
@@ -25,7 +32,12 @@ const typeOptions = ACCOUNT_TYPES.map((t) => ({
   icon: ACCOUNT_TYPE_META[t].icon,
 }));
 
-export function AccountForm({ initial, currencyLocked, submitLabel, onSubmit }: Props) {
+export function AccountForm({
+  initial,
+  currencyLocked,
+  submitLabel,
+  onSubmit,
+}: Props) {
   const router = useRouter();
   const { data: currencies } = useCurrencies();
   const [formError, setFormError] = useState<string>();
@@ -33,7 +45,10 @@ export function AccountForm({ initial, currencyLocked, submitLabel, onSubmit }: 
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<AccountFormValues>({ resolver: zodResolver(accountFormSchema), defaultValues: initial });
+  } = useForm<AccountFormValues>({
+    resolver: zodResolver(accountFormSchema),
+    defaultValues: initial,
+  });
 
   const currencyId = useWatch({ control, name: "currencyId" });
   const currency = currencies?.find((c) => c.id === currencyId);
@@ -67,7 +82,12 @@ export function AccountForm({ initial, currencyLocked, submitLabel, onSubmit }: 
         control={control}
         name="type"
         render={({ field }) => (
-          <SelectField label="Type" value={field.value} options={typeOptions} onChange={field.onChange} />
+          <SelectField
+            label="Type"
+            value={field.value}
+            options={typeOptions}
+            onChange={field.onChange}
+          />
         )}
       />
       <Controller
@@ -77,13 +97,27 @@ export function AccountForm({ initial, currencyLocked, submitLabel, onSubmit }: 
           <SelectField
             label="Currency"
             value={field.value > 0 ? field.value : null}
-            options={(currencies ?? []).map((c) => ({ value: c.id, label: `${c.code} · ${c.name}` }))}
+            options={(currencies ?? []).map((c) => ({
+              value: c.id,
+              label: `${c.code} · ${c.name}`,
+            }))}
             onChange={field.onChange}
             disabled={currencyLocked}
             placeholder="Choose a currency"
             error={errors.currencyId?.message}
-            hint={currencyLocked ? "Locked because this account has entries." : undefined}
-            footerAction={currencyLocked ? undefined : { label: "Add another currency", onPress: () => router.push("/currencies/add") }}
+            hint={
+              currencyLocked
+                ? "Locked because this account has entries."
+                : undefined
+            }
+            footerAction={
+              currencyLocked
+                ? undefined
+                : {
+                    label: "Add another currency",
+                    onPress: () => router.push("/currencies/add"),
+                  }
+            }
           />
         )}
       />
@@ -96,7 +130,6 @@ export function AccountForm({ initial, currencyLocked, submitLabel, onSubmit }: 
             value={field.value}
             onChangeText={field.onChange}
             symbol={currency?.symbol}
-            hint="What the account holds today, before any entries you add here."
           />
         )}
       />
@@ -126,7 +159,11 @@ export function AccountForm({ initial, currencyLocked, submitLabel, onSubmit }: 
         )}
       />
       {formError ? (
-        <AppText tone="expense" className="mb-3" accessibilityLiveRegion="polite">
+        <AppText
+          tone="expense"
+          className="mb-3"
+          accessibilityLiveRegion="polite"
+        >
           {formError}
         </AppText>
       ) : null}

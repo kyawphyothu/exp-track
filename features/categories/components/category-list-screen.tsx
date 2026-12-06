@@ -1,8 +1,8 @@
-import { useRouter } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import { useState } from "react";
 import { SectionList, View } from "react-native";
 
-import { AppText, EmptyState, ErrorState, ListRow, LoadingState, Screen, SegmentedControl, type IconName } from "@/components/common";
+import { AppText, EmptyState, ErrorState, IconButton, ListRow, LoadingState, Screen, SegmentedControl, type IconName } from "@/components/common";
 import type { Category, CategoryKind } from "@/db/schema";
 
 import { useCategories } from "../use-categories";
@@ -11,8 +11,19 @@ export function CategoryListScreen() {
   const router = useRouter();
   const [kind, setKind] = useState<CategoryKind>("expense");
   const { data, error, isLoading, reload } = useCategories(kind, true);
+  const add = () => router.push({ pathname: "/categories/new", params: { kind } });
+  const header = (
+    <Stack.Screen options={{ headerRight: () => <IconButton icon="add" label={`New ${kind} category`} onPress={add} /> }} />
+  );
 
-  if (error) return <ErrorState title="Couldn't load categories" error={error} onRetry={reload} />;
+  if (error) {
+    return (
+      <>
+        {header}
+        <ErrorState title="Couldn't load categories" error={error} onRetry={reload} />
+      </>
+    );
+  }
 
   const active = (data ?? []).filter((c) => !c.archivedAt);
   const archived = (data ?? []).filter((c) => c.archivedAt);
@@ -25,6 +36,7 @@ export function CategoryListScreen() {
 
   return (
     <Screen>
+      {header}
       <View className="px-4 pt-3 pb-2">
         <SegmentedControl
           accessibilityLabel="Category type"
@@ -56,7 +68,7 @@ export function CategoryListScreen() {
               icon="label-outline"
               title={`No ${kind} categories`}
               message="Categories group your entries in reports and budgets."
-              action={{ label: "New category", onPress: () => router.push({ pathname: "/categories/new", params: { kind } }) }}
+              action={{ label: "New category", onPress: add }}
             />
           }
           renderItem={({ item }) => (

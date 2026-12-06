@@ -32,9 +32,24 @@ export function OverviewScreen() {
   const budgets = useBudgets(month);
   const upcoming = useUpcomingRules(3);
 
-  if (accounts.isLoading || monthRows.isLoading) return <LoadingState label="Loading overview" />;
-  if (accounts.error) return <ErrorState title="Couldn't load your accounts" error={accounts.error} onRetry={accounts.reload} />;
-  if (monthRows.error) return <ErrorState title="Couldn't load this month" error={monthRows.error} onRetry={monthRows.reload} />;
+  if (accounts.isLoading || monthRows.isLoading)
+    return <LoadingState label="Loading overview" />;
+  if (accounts.error)
+    return (
+      <ErrorState
+        title="Couldn't load your accounts"
+        error={accounts.error}
+        onRetry={accounts.reload}
+      />
+    );
+  if (monthRows.error)
+    return (
+      <ErrorState
+        title="Couldn't load this month"
+        error={monthRows.error}
+        onRetry={monthRows.reload}
+      />
+    );
 
   if (!accounts.data?.length) {
     return (
@@ -43,7 +58,10 @@ export function OverviewScreen() {
           icon="account-balance-wallet"
           title="Start with an account"
           message="Add where your money lives, like a wallet or a bank account. Then record what you spend and earn."
-          action={{ label: "Add account", onPress: () => router.push("/account/new") }}
+          action={{
+            label: "Add account",
+            onPress: () => router.push("/account/new"),
+          }}
         />
       </Screen>
     );
@@ -55,12 +73,24 @@ export function OverviewScreen() {
 
   return (
     <View className="flex-1 bg-background">
-      <ScrollView className="flex-1" contentContainerClassName="px-4 pt-3 pb-28">
-        <MonthSummary rows={monthRows.data ?? []} monthLabel={formatMonth(month)} />
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName="px-4 pt-3 pb-28"
+      >
+        <MonthSummary
+          rows={monthRows.data ?? []}
+          monthLabel={formatMonth(month)}
+        />
 
         {closestBudgets.length ? (
           <>
-            <SectionHeader title="Budgets" action={{ label: "All budgets", onPress: () => router.push("/budgets") }} />
+            <SectionHeader
+              title="Budgets"
+              action={{
+                label: "All budgets",
+                onPress: () => router.push("/budgets"),
+              }}
+            />
             {closestBudgets.map((b) => (
               <BudgetRow key={b.id} budget={b} />
             ))}
@@ -69,7 +99,13 @@ export function OverviewScreen() {
 
         {upcoming.data?.length ? (
           <>
-            <SectionHeader title="Coming up" action={{ label: "All recurring", onPress: () => router.push("/recurring") }} />
+            <SectionHeader
+              title="Coming up"
+              action={{
+                label: "All recurring",
+                onPress: () => router.push("/recurring"),
+              }}
+            />
             {upcoming.data.map((rule) => (
               <RuleRow key={rule.id} rule={rule} />
             ))}
@@ -78,7 +114,14 @@ export function OverviewScreen() {
 
         <SectionHeader
           title="Latest entries"
-          action={recent.data?.length ? { label: "See all", onPress: () => router.navigate("/transactions") } : undefined}
+          action={
+            recent.data?.length
+              ? {
+                  label: "See all",
+                  onPress: () => router.navigate("/transactions"),
+                }
+              : undefined
+          }
         />
         {recent.data?.length ? (
           recent.data.map((t) => <TransactionRow key={t.id} item={t} />)
@@ -91,7 +134,10 @@ export function OverviewScreen() {
           />
         )}
       </ScrollView>
-      <AddFab label="Add entry" onPress={() => router.push("/transaction/new")} />
+      <AddFab
+        label="Add entry"
+        onPress={() => router.push("/transaction/new")}
+      />
     </View>
   );
 }

@@ -40,7 +40,7 @@ Run typecheck, lint and tests before saying a change is done. For UI changes, al
 
 - One accent (ledger green) for money in and primary actions; brick red only for money out and destructive actions.
 - Source Serif 4 for titles and big totals, IBM Plex Sans for the rest, tabular figures for amounts.
-- Hairline rules between rows and a double rule under totals.
+- Hairline rules between rows. Totals have no underline.
 - Radius 6 on controls, 10 on sheets. Only the add button and sheets are elevated.
 - Motion is the platform default: screen transitions, sheet slide, press feedback.
 

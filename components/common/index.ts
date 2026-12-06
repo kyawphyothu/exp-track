@@ -20,6 +20,6 @@ export { OptionSheet, type SelectOption } from "./option-sheet";
 export { SelectField } from "./select-field";
 export { EmptyState, ErrorState, LoadingState } from "./states";
 export { TextField } from "./text-field";
-export { DoubleRule, TotalRow } from "./total-row";
+export { TotalRow } from "./total-row";
 export { SwitchRow } from "./switch-row";
 export { NotFoundState } from "./not-found-state";

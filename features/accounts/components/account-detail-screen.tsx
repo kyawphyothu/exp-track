@@ -7,7 +7,6 @@ import {
   AppButton,
   AppText,
   ConfirmDialog,
-  DoubleRule,
   EmptyState,
   ErrorState,
   IconButton,
@@ -69,10 +68,7 @@ export function AccountDetailScreen({ id }: { id: number }) {
         {ACCOUNT_TYPE_META[account.type].label} · {account.currency.code}
         {isArchived ? " · Archived" : ""}
       </AppText>
-      <View className="self-start mt-1">
-        <AmountText minor={account.balanceMinor} currency={account.currency} signed variant="display" />
-        <DoubleRule />
-      </View>
+      <AmountText minor={account.balanceMinor} currency={account.currency} signed variant="display" className="mt-1" />
       {account.note ? (
         <AppText tone="muted" className="mt-3">
           {account.note}

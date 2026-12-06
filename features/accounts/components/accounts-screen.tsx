@@ -107,19 +107,19 @@ export function AccountsScreen() {
             accessibilityHint="Shows balance history and account options"
           />
         )}
-        ListFooterComponent={
-          accounts.length ? (
-            <View className="pt-6">
-              <ListRow
-                title="Archived accounts"
-                icon="inventory-2"
-                showChevron
-                ruled={false}
-                onPress={() => router.push("/archived-accounts")}
-              />
-            </View>
-          ) : undefined
-        }
+        // ListFooterComponent={
+        //   accounts.length ? (
+        //     <View className="pt-6">
+        //       <ListRow
+        //         title="Archived accounts"
+        //         icon="inventory-2"
+        //         showChevron
+        //         ruled={false}
+        //         onPress={() => router.push("/archived-accounts")}
+        //       />
+        //     </View>
+        //   ) : undefined
+        // }
       />
     </Screen>
   );

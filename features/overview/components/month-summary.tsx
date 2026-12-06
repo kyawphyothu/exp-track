@@ -1,6 +1,6 @@
 import { View } from "react-native";
 
-import { AmountText, AppText, DoubleRule } from "@/components/common";
+import { AmountText, AppText } from "@/components/common";
 import { splitTotals } from "@/features/transactions/components/month-totals";
 import type { TransactionView } from "@/features/transactions/queries";
 import type { CurrencyInfo } from "@/features/accounts/queries";
@@ -42,12 +42,9 @@ export function MonthSummary({ rows, monthLabel }: { rows: TransactionView[]; mo
             <AppText tone="muted">Earned</AppText>
             <AmountText minor={line.earned} currency={line.currency} kind="income" />
           </View>
-          <View className="flex-row justify-between items-start mt-1">
+          <View className="flex-row justify-between items-center mt-1">
             <AppText tone="muted">Left over</AppText>
-            <View className="items-end">
-              <AmountText minor={line.earned - line.spent} currency={line.currency} signed variant="heading" />
-              <DoubleRule />
-            </View>
+            <AmountText minor={line.earned - line.spent} currency={line.currency} signed variant="heading" />
           </View>
         </View>
       ))}
