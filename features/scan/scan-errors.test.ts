@@ -22,7 +22,9 @@ describe("toScanError", () => {
   });
 
   it("shows the API's own reason on a 400", () => {
-    const error = toScanError(apiError(400, "invalid_request_error", "Your credit balance is too low to access the API."));
+    const error = toScanError(
+      apiError(400, "invalid_request_error", "Your credit balance is too low to access the API."),
+    );
     expect(error.message).toContain("Your credit balance is too low to access the API.");
   });
 

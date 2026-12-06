@@ -33,7 +33,15 @@ export function AccountDetailScreen({ id }: { id: number }) {
 
   if (isLoading) return <LoadingState label="Loading account" />;
   if (error) return <ErrorState title="Couldn't load this account" error={error} onRetry={reload} />;
-  if (!account) return <ErrorState title="Account not found" error="It may have been deleted." onRetry={() => router.back()} retryLabel="Go back" />;
+  if (!account)
+    return (
+      <ErrorState
+        title="Account not found"
+        error="It may have been deleted."
+        onRetry={() => router.back()}
+        retryLabel="Go back"
+      />
+    );
 
   const hasMoney = account.balanceMinor !== 0;
   const isArchived = !!account.archivedAt;
@@ -77,19 +85,34 @@ export function AccountDetailScreen({ id }: { id: number }) {
 
       <View className="mt-5 gap-3">
         {isArchived ? (
-          <AppButton label="Restore account" icon="unarchive" variant="outline" onPress={() => run(() => restoreAccount(id), "Account restored", false)} />
+          <AppButton
+            label="Restore account"
+            icon="unarchive"
+            variant="outline"
+            onPress={() => run(() => restoreAccount(id), "Account restored", false)}
+          />
         ) : hasMoney ? (
           <View>
             <AppText variant="caption" tone="muted" className="mb-2">
               Archiving needs a zero balance. Move what is left to another account first.
             </AppText>
-            <AppButton label="Transfer remaining balance" icon="swap-horiz" variant="outline" onPress={moveBalanceOut} />
+            <AppButton
+              label="Transfer remaining balance"
+              icon="swap-horiz"
+              variant="outline"
+              onPress={moveBalanceOut}
+            />
           </View>
         ) : (
           <AppButton label="Archive account" icon="archive" variant="outline" onPress={() => setConfirm("archive")} />
         )}
         {(history.data?.length ?? 0) === 0 ? (
-          <AppButton label="Delete account" icon="delete-outline" variant="ghost" onPress={() => setConfirm("delete")} />
+          <AppButton
+            label="Delete account"
+            icon="delete-outline"
+            variant="ghost"
+            onPress={() => setConfirm("delete")}
+          />
         ) : null}
       </View>
 
@@ -122,7 +145,12 @@ export function AccountDetailScreen({ id }: { id: number }) {
           history.isLoading ? (
             <LoadingState label="Loading history" />
           ) : (
-            <EmptyState compact icon="receipt-long" title="No entries yet" message="Entries in this account show up here." />
+            <EmptyState
+              compact
+              icon="receipt-long"
+              title="No entries yet"
+              message="Entries in this account show up here."
+            />
           )
         }
       />

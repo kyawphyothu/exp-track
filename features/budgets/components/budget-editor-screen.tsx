@@ -33,7 +33,14 @@ export function BudgetEditorScreen({ id }: { id: number | null }) {
 
   if (isLoading || (id !== null && existing.isLoading)) return <LoadingState label="Loading budget" />;
   if (id !== null && !existing.data) {
-    return <ErrorState title="Budget not found" error="It may have been removed." onRetry={() => router.back()} retryLabel="Go back" />;
+    return (
+      <ErrorState
+        title="Budget not found"
+        error="It may have been removed."
+        onRetry={() => router.back()}
+        retryLabel="Go back"
+      />
+    );
   }
   const budget = id !== null ? existing.data : null;
   const currency = currencies?.find((c) => c.id === budget?.currencyId);
@@ -127,7 +134,12 @@ function BudgetForm({ budget, initial }: { budget: Budget | null; initial: Budge
       <AppButton label={budget ? "Save changes" : "Create budget"} onPress={submit} loading={isSubmitting} />
       {budget ? (
         <View className="mt-3">
-          <AppButton label="Remove budget" variant="ghost" icon="delete-outline" onPress={() => setConfirmDelete(true)} />
+          <AppButton
+            label="Remove budget"
+            variant="ghost"
+            icon="delete-outline"
+            onPress={() => setConfirmDelete(true)}
+          />
         </View>
       ) : null}
       <ConfirmDialog

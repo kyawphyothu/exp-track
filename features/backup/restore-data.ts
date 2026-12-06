@@ -10,7 +10,9 @@ import { backupSchema, type Backup } from "./backup-format";
 /** Opens the system file picker; returns null if the user backs out. */
 export async function pickBackup(): Promise<Backup | null> {
   // The file system's own picker grants read access; a document-picker cache copy is unreadable in Expo Go.
-  const picked = await File.pickFileAsync({ mimeTypes: ["application/json", "application/octet-stream", "text/plain"] });
+  const picked = await File.pickFileAsync({
+    mimeTypes: ["application/json", "application/octet-stream", "text/plain"],
+  });
   if (picked.canceled) return null;
 
   let text: string;

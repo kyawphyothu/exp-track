@@ -32,7 +32,10 @@ async function assertNameFree(name: string, exceptId?: number) {
 
 export async function createAccount(values: AccountFormValues): Promise<number> {
   await assertNameFree(values.name);
-  const [row] = await db.insert(accounts).values(await toRow(values)).returning({ id: accounts.id });
+  const [row] = await db
+    .insert(accounts)
+    .values(await toRow(values))
+    .returning({ id: accounts.id });
   return row.id;
 }
 

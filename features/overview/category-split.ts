@@ -12,7 +12,9 @@ export function spendingByCategory(rows: TransactionView[], currencyId: number, 
     slice.minor += t.amountMinor;
     map.set(key, slice);
   }
-  const sorted = [...map.values()].filter((s) => s.minor > 0).sort((a, b) => b.minor - a.minor || a.name.localeCompare(b.name));
+  const sorted = [...map.values()]
+    .filter((s) => s.minor > 0)
+    .sort((a, b) => b.minor - a.minor || a.name.localeCompare(b.name));
   if (sorted.length <= limit) return sorted;
   const rest = sorted.slice(limit).reduce((sum, s) => sum + s.minor, 0);
   return [...sorted.slice(0, limit), { key: "other", name: "Other", minor: rest, other: true }];

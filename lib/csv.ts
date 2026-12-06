@@ -4,7 +4,5 @@ function escapeCell(value: string): string {
 }
 
 export function toCsv(rows: (string | number | null | undefined)[][]): string {
-  return rows
-    .map((row) => row.map((cell) => escapeCell(cell == null ? "" : String(cell))).join(","))
-    .join("\r\n");
+  return rows.map((row) => row.map((cell) => escapeCell(cell == null ? "" : String(cell))).join(",")).join("\r\n");
 }

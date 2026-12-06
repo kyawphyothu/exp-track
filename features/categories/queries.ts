@@ -25,4 +25,3 @@ export async function categoryUsage(id: number): Promise<number> {
   const [r] = await db.select({ n: count() }).from(recurringRules).where(eq(recurringRules.categoryId, id));
   return (t?.n ?? 0) + (r?.n ?? 0);
 }
-

@@ -7,9 +7,12 @@
     "android": "expo start --android",
     "android:release": "expo run:android --variant release",
     "lint": "expo lint app components constants db features lib theme",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "prepare": "husky"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
@@ -64,9 +67,12 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~58.0.4",
+    "husky": "9.1.7",
     "jest": "^30.5.2",
     "jest-expo": "^58.0.16",
+    "lint-staged": "17.6.3",
     "postcss": "^8.5.34",
+    "prettier": "3.10.2",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3"
   },
@@ -85,5 +91,12 @@
     "testMatch": [
       "**/*.test.ts"
     ]
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,cjs}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.{json,md,css,yml,yaml}": "prettier --write"
   }
 }

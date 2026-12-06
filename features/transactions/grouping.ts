@@ -40,7 +40,9 @@ export function groupByDay(rows: TransactionView[], perspectiveAccountId?: numbe
     section.data.push(row);
   }
   for (const section of sections) {
-    section.net = sumByCurrency(section.data.map((t) => signedAmount(t, perspectiveAccountId))).filter((a) => a.minor !== 0);
+    section.net = sumByCurrency(section.data.map((t) => signedAmount(t, perspectiveAccountId))).filter(
+      (a) => a.minor !== 0,
+    );
   }
   return sections;
 }

@@ -34,7 +34,9 @@ function Column({ label, amounts, kind }: { label: string; amounts: CurrencyAmou
         {label}
       </AppText>
       {amounts.length ? (
-        amounts.map((a) => <AmountText key={a.currency.id} minor={a.minor} currency={a.currency} kind={kind} variant="heading" />)
+        amounts.map((a) => (
+          <AmountText key={a.currency.id} minor={a.minor} currency={a.currency} kind={kind} variant="heading" />
+        ))
       ) : (
         <AppText variant="heading" tone="muted">
           None

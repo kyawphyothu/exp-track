@@ -47,7 +47,15 @@ export function EditAccountScreen({ id }: { id: number }) {
 
   if (isLoading || usage.isLoading) return <LoadingState label="Loading account" />;
   if (error) return <ErrorState title="Couldn't load this account" error={error} onRetry={reload} />;
-  if (!account) return <ErrorState title="Account not found" error="It may have been deleted." onRetry={() => router.back()} retryLabel="Go back" />;
+  if (!account)
+    return (
+      <ErrorState
+        title="Account not found"
+        error="It may have been deleted."
+        onRetry={() => router.back()}
+        retryLabel="Go back"
+      />
+    );
 
   const used = (usage.data?.transactions ?? 0) + (usage.data?.recurring ?? 0) > 0;
 

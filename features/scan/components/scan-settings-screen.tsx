@@ -49,7 +49,8 @@ export function ScanSettingsScreen() {
   };
 
   if (state.status === "loading") return <LoadingState label="Loading" />;
-  if (state.status === "error") return <ErrorState title="Couldn't read scan settings" error={state.error} onRetry={load} />;
+  if (state.status === "error")
+    return <ErrorState title="Couldn't read scan settings" error={state.error} onRetry={load} />;
 
   const { provider, keys } = state;
   const info = PROVIDERS[provider];
@@ -112,7 +113,9 @@ export function ScanSettingsScreen() {
           <AppButton label="Remove key" variant="outline" onPress={remove} />
         </View>
       ) : (
-        <AppText tone="muted">No {info.name} key saved. Scanning with {info.name} is off until you add one.</AppText>
+        <AppText tone="muted">
+          No {info.name} key saved. Scanning with {info.name} is off until you add one.
+        </AppText>
       )}
 
       <SectionHeader title={saved ? "Replace key" : "Add key"} />

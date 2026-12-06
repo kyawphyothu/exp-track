@@ -40,15 +40,15 @@ Mutations never update screen state by hand. They write to SQLite; every screen 
 
 Schema: `db/schema.ts`. Tables:
 
-| Table | Purpose |
-|---|---|
-| `currencies` | Currencies the user has added. `decimals` says how many minor units (USD 2, MMK 0). |
-| `accounts` | Wallets, banks, cards. Each has one currency and an opening balance. `archived_at` hides it from pickers. |
-| `categories` | Income and expense categories with a MaterialIcons glyph. Unique by name and kind. |
-| `transactions` | The ledger. One row per expense, income or transfer. |
-| `budgets` | Monthly limit per category per currency. |
-| `recurring_rules` | Templates that create transactions on a schedule. |
-| `settings` | Key/value preferences (currently `theme`). |
+| Table             | Purpose                                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------------------------- |
+| `currencies`      | Currencies the user has added. `decimals` says how many minor units (USD 2, MMK 0).                       |
+| `accounts`        | Wallets, banks, cards. Each has one currency and an opening balance. `archived_at` hides it from pickers. |
+| `categories`      | Income and expense categories with a MaterialIcons glyph. Unique by name and kind.                        |
+| `transactions`    | The ledger. One row per expense, income or transfer.                                                      |
+| `budgets`         | Monthly limit per category per currency.                                                                  |
+| `recurring_rules` | Templates that create transactions on a schedule.                                                         |
+| `settings`        | Key/value preferences (currently `theme`).                                                                |
 
 ### Money
 
@@ -120,12 +120,18 @@ A budget is a monthly limit for one expense category in one currency. Spending i
     "app": "ledger",
     "version": 1,
     "exportedAt": 1767225600000,
-    "currencies": [], "categories": [], "accounts": [],
-    "recurringRules": [], "transactions": [], "budgets": [], "settings": []
+    "currencies": [],
+    "categories": [],
+    "accounts": [],
+    "recurringRules": [],
+    "transactions": [],
+    "budgets": [],
+    "settings": []
   }
   ```
 
   `app` stays `"ledger"` (the app's old name) so earlier backups still restore. Row fields match the Drizzle schema's camelCase names. Dates are epoch milliseconds.
+
 - **Restore**: the file is validated with zod (`backup-format.ts`) before anything changes. After the user confirms, all tables are cleared and refilled with the original ids in foreign-key order, in one transaction. A bad file leaves current data untouched.
 - If the schema changes, bump `BACKUP_VERSION` and teach `backupSchema` to read the old version.
 

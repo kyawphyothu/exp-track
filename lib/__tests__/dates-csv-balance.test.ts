@@ -30,9 +30,9 @@ describe("toCsv", () => {
 
 describe("balanceOf", () => {
   it("adds income and transfers in, subtracts expenses and transfers out", () => {
-    expect(
-      balanceOf(1000, { incomeMinor: 500, expenseMinor: 200, transferOutMinor: 300, transferInMinor: 50 }),
-    ).toBe(1050);
+    expect(balanceOf(1000, { incomeMinor: 500, expenseMinor: 200, transferOutMinor: 300, transferInMinor: 50 })).toBe(
+      1050,
+    );
     expect(balanceOf(0, EMPTY_FLOWS)).toBe(0);
   });
 });

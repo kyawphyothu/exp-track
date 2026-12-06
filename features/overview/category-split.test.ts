@@ -7,7 +7,12 @@ import { percentLabel, spendingByCategory } from "./category-split";
 const mmk = { id: 1, code: "MMK", decimals: 0 } as TransactionView["currency"];
 const thb = { id: 2, code: "THB", decimals: 2 } as TransactionView["currency"];
 
-function row(amountMinor: number, category: string | null, kind: TransactionView["kind"] = "expense", currency = mmk): TransactionView {
+function row(
+  amountMinor: number,
+  category: string | null,
+  kind: TransactionView["kind"] = "expense",
+  currency = mmk,
+): TransactionView {
   return {
     id: Math.random(),
     kind,
@@ -34,7 +39,12 @@ describe("spendingByCategory", () => {
   });
 
   it("ignores income, transfers and other currencies", () => {
-    const rows = [row(100, "Food"), row(500, "Pay", "income"), row(70, null, "transfer"), row(900, "Food", "expense", thb)];
+    const rows = [
+      row(100, "Food"),
+      row(500, "Pay", "income"),
+      row(70, null, "transfer"),
+      row(900, "Food", "expense", thb),
+    ];
     expect(spendingByCategory(rows, mmk.id)).toEqual([{ key: "4", name: "Food", minor: 100 }]);
   });
 

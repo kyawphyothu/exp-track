@@ -31,10 +31,12 @@
 ### Task 1: Provider setting and per-provider keys
 
 **Files:**
+
 - Create: `features/scan/scan-provider.ts`
 - Modify: `features/scan/api-key-store.ts`, `features/scan/scan-errors.ts` (key checks), `features/scan/scan-errors.test.ts`
 
 **Interfaces:**
+
 - Produces:
   - `SCAN_PROVIDERS = ["claude","gemini"] as const`, `type ScanProvider`.
   - `PROVIDERS: Record<ScanProvider, {name, company, keyLabel, placeholder, keyHint}>`.
@@ -50,10 +52,12 @@
 ### Task 2: Gemini reader
 
 **Files:**
+
 - Create: `features/scan/receipt-prompt.ts` (`SYSTEM_PROMPT`, `ReceiptContext`, `contextText(context)`, moved out of `read-receipt.ts`), `features/scan/read-with-gemini.ts`, `features/scan/read-with-gemini.test.ts`, `features/scan/read-with-claude.ts` (the current SDK call plus Claude error mapping)
 - Modify: `features/scan/read-receipt.ts` (dispatcher), `features/scan/scan-errors.ts` (Claude mapping becomes `claudeError`)
 
 **Interfaces:**
+
 - Consumes: Task 1's `getScanProvider` and `getApiKey`.
 - Produces:
   - `readReceipt(base64, context): Promise<ReceiptReading>`, same signature as today.

@@ -20,7 +20,12 @@ export type MonthFlow = { month: Date; earnedMinor: number; spentMinor: number }
 /** Currencies that have at least one income or expense entry; transfers move money, they don't earn or spend it. */
 export async function reportCurrencies(): Promise<CurrencyInfo[]> {
   return db
-    .selectDistinct({ id: currencies.id, code: currencies.code, symbol: currencies.symbol, decimals: currencies.decimals })
+    .selectDistinct({
+      id: currencies.id,
+      code: currencies.code,
+      symbol: currencies.symbol,
+      decimals: currencies.decimals,
+    })
     .from(transactions)
     .innerJoin(accounts, eq(transactions.accountId, accounts.id))
     .innerJoin(currencies, eq(accounts.currencyId, currencies.id))

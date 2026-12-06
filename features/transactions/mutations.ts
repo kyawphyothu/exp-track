@@ -48,7 +48,10 @@ export async function buildTransactionRow(values: TransactionFormValues): Promis
   }
 
   if (!values.categoryId) throw new UserError("Choose a category.");
-  const [category] = await db.select({ kind: categories.kind }).from(categories).where(eq(categories.id, values.categoryId));
+  const [category] = await db
+    .select({ kind: categories.kind })
+    .from(categories)
+    .where(eq(categories.id, values.categoryId));
   if (!category || category.kind !== values.kind) throw new UserError("Choose a category that matches the entry type.");
 
   return {

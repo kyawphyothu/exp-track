@@ -47,7 +47,12 @@ function baseQuery(where: SQL | undefined) {
       account: { id: accounts.id, name: accounts.name },
       currency: { id: currencies.id, code: currencies.code, symbol: currencies.symbol, decimals: currencies.decimals },
       toAccount: { id: toAccount.id, name: toAccount.name },
-      toCurrency: { id: toCurrency.id, code: toCurrency.code, symbol: toCurrency.symbol, decimals: toCurrency.decimals },
+      toCurrency: {
+        id: toCurrency.id,
+        code: toCurrency.code,
+        symbol: toCurrency.symbol,
+        decimals: toCurrency.decimals,
+      },
       category: { id: categories.id, name: categories.name, icon: categories.icon },
     })
     .from(transactions)

@@ -17,5 +17,9 @@ export function useCategoryBreakdown(month: Date, kind: ReportKind, currencyId: 
 }
 
 export function useMonthlyFlows(month: Date, currencyId: number | null) {
-  return useLiveData(async () => (currencyId ? monthlyFlows(month, currencyId) : []), [...TABLES], [month.getTime(), currencyId]);
+  return useLiveData(
+    async () => (currencyId ? monthlyFlows(month, currencyId) : []),
+    [...TABLES],
+    [month.getTime(), currencyId],
+  );
 }

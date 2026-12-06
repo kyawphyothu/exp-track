@@ -5,15 +5,19 @@ import { getTransaction, listTransactions, type TransactionFilter } from "./quer
 const TABLES = ["transactions", "accounts", "categories", "currencies"] as const;
 
 export function useTransactions(filter: TransactionFilter) {
-  return useLiveData(() => listTransactions(filter), [...TABLES], [
-    filter.range?.start.getTime(),
-    filter.range?.end.getTime(),
-    filter.kind,
-    filter.accountId,
-    filter.categoryId,
-    filter.search,
-    filter.limit,
-  ]);
+  return useLiveData(
+    () => listTransactions(filter),
+    [...TABLES],
+    [
+      filter.range?.start.getTime(),
+      filter.range?.end.getTime(),
+      filter.kind,
+      filter.accountId,
+      filter.categoryId,
+      filter.search,
+      filter.limit,
+    ],
+  );
 }
 
 export function useTransaction(id: number) {

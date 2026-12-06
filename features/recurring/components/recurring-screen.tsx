@@ -13,7 +13,9 @@ export function RecurringScreen() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ headerRight: () => <IconButton icon="add" label="New recurring entry" onPress={add} /> }} />
+      <Stack.Screen
+        options={{ headerRight: () => <IconButton icon="add" label="New recurring entry" onPress={add} /> }}
+      />
       <FlatList
         data={data ?? []}
         keyExtractor={(item) => String(item.id)}

@@ -16,8 +16,18 @@ const LINKS: { title: string; subtitle: string; icon: IconName; href: Href }[] =
   { title: "Budgets", subtitle: "Monthly limits per category", icon: "pie-chart-outline", href: "/budgets" },
   { title: "Recurring", subtitle: "Rent, salary and other repeats", icon: "event-repeat", href: "/recurring" },
   { title: "Currencies", subtitle: "Currencies your accounts can use", icon: "payments", href: "/currencies" },
-  { title: "Archived accounts", subtitle: "Closed accounts and their history", icon: "inventory-2", href: "/archived-accounts" },
-  { title: "Receipt scanning", subtitle: "API key for reading photos", icon: "document-scanner", href: "/scan-settings" },
+  {
+    title: "Archived accounts",
+    subtitle: "Closed accounts and their history",
+    icon: "inventory-2",
+    href: "/archived-accounts",
+  },
+  {
+    title: "Receipt scanning",
+    subtitle: "API key for reading photos",
+    icon: "document-scanner",
+    href: "/scan-settings",
+  },
   { title: "Backup & export", subtitle: "CSV export, backup file, restore", icon: "cloud-upload", href: "/backup" },
 ];
 
@@ -48,7 +58,8 @@ export default function MoreScreen() {
 
       <SectionHeader title="About" />
       <AppText tone="muted">
-        BillFly {Constants.expoConfig?.version ?? ""}. Your data stays on this phone, except receipt photos you scan, which are sent to Anthropic or Google to be read. Back up from Backup & export.
+        BillFly {Constants.expoConfig?.version ?? ""}. Your data stays on this phone, except receipt photos you scan,
+        which are sent to Anthropic or Google to be read. Back up from Backup & export.
       </AppText>
 
       {__DEV__ ? (

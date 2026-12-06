@@ -66,8 +66,12 @@ describe("mapReceipt", () => {
   });
 
   it("matches categories within the reading's kind only", () => {
-    expect(mapReceipt(reading({ kind: "income", categoryName: "food" }), accounts, categories, now).categoryId).toBeUndefined();
-    expect(mapReceipt(reading({ kind: "income", categoryName: "other" }), accounts, categories, now).categoryId).toBe(11);
+    expect(
+      mapReceipt(reading({ kind: "income", categoryName: "food" }), accounts, categories, now).categoryId,
+    ).toBeUndefined();
+    expect(mapReceipt(reading({ kind: "income", categoryName: "other" }), accounts, categories, now).categoryId).toBe(
+      11,
+    );
   });
 
   it("drops unreadable or non-positive totals", () => {

@@ -23,7 +23,10 @@ export function ScanScreen() {
     useCallback(() => {
       const check = async () => {
         const provider = await getScanProvider().catch((): ScanProvider => "claude");
-        const [key, accounts] = await Promise.all([getApiKey(provider).catch(() => null), listAccounts().catch(() => [])]);
+        const [key, accounts] = await Promise.all([
+          getApiKey(provider).catch(() => null),
+          listAccounts().catch(() => []),
+        ]);
         setReady({ provider, hasKey: !!key, hasAccount: accounts.length > 0 });
       };
       void check();

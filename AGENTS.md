@@ -17,9 +17,11 @@ npm run typecheck
 npm run lint
 npm test
 npm run db:generate  # after editing db/schema.ts
+make check           # format check, lint, typecheck and tests; `make help` lists the rest
+make format          # Prettier on every file
 ```
 
-Run typecheck, lint and tests before saying a change is done. For UI changes, also run the app on an Android emulator or phone and use the screen in light and dark mode.
+Run `make check` before saying a change is done. The pre-commit hook formats and lints staged files, then runs typecheck and tests. For UI changes, also run the app on an Android emulator or phone and use the screen in light and dark mode.
 
 ## Ground rules
 

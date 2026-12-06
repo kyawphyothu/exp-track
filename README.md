@@ -69,15 +69,18 @@ The one exception to "nothing leaves the phone" is receipt scanning: each photo 
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npm start` | Start the Expo dev server |
-| `npm run android` | Start the dev server and open Android |
-| `npm run android:release` | Build and install a release APK locally |
-| `npm run typecheck` | TypeScript check |
-| `npm run lint` | ESLint |
-| `npm test` | Unit tests |
-| `npm run db:generate` | Generate a migration after editing `db/schema.ts` |
+| Command                   | What it does                                      |
+| ------------------------- | ------------------------------------------------- |
+| `npm start`               | Start the Expo dev server                         |
+| `npm run android`         | Start the dev server and open Android             |
+| `npm run android:release` | Build and install a release APK locally           |
+| `npm run typecheck`       | TypeScript check                                  |
+| `npm run lint`            | ESLint on every source folder                     |
+| `npm run format`          | Format every file with Prettier                   |
+| `npm test`                | Unit tests                                        |
+| `npm run db:generate`     | Generate a migration after editing `db/schema.ts` |
+
+`make help` lists the same tasks as make targets. `make check` runs the format check, lint, typecheck and tests. A Husky pre-commit hook formats and lints staged files, then runs typecheck and tests.
 
 ## Docs
 

@@ -23,7 +23,11 @@ const BLOCKED_CODES = new Set([
 
 const UNREADABLE = "Couldn't read the receipt. Try a clearer photo.";
 
-export async function readWithGemini(apiKey: string, imageBase64: string, context: ReceiptContext): Promise<ReceiptReading> {
+export async function readWithGemini(
+  apiKey: string,
+  imageBase64: string,
+  context: ReceiptContext,
+): Promise<ReceiptReading> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   let response: Response;
@@ -115,7 +119,9 @@ export function geminiError(status: number, body: unknown): UserError {
   }
   if (BLOCKED_CODES.has(code)) return new UserError("This photo couldn't be read. Try another photo.");
   if (status === 429) {
-    return new UserError("Gemini's free limit is used up for now. Try again later, or switch to Claude in More, Receipt scanning.");
+    return new UserError(
+      "Gemini's free limit is used up for now. Try again later, or switch to Claude in More, Receipt scanning.",
+    );
   }
   if (status === 403) return new UserError(`Google turned this key down: ${message || "permission denied"}`);
   if (status === 404) return new UserError("This Gemini key doesn't have access to the scanning model.");

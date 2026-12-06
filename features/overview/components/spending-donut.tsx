@@ -24,7 +24,8 @@ export function SpendingDonut({ slices, currency }: Props) {
   const total = slices.reduce((sum, s) => sum + s.minor, 0);
   if (total <= 0) return null;
 
-  const colorOf = (slice: CategorySpend, i: number) => (slice.other ? hues[hues.length - 1] : hues[i % (hues.length - 1)]);
+  const colorOf = (slice: CategorySpend, i: number) =>
+    slice.other ? hues[hues.length - 1] : hues[i % (hues.length - 1)];
   const gap = slices.length > 1 ? GAP : 0;
   const lengths = slices.map((slice) => (slice.minor / total) * CIRCUMFERENCE);
   const arcs = slices.map((slice, i) => ({
@@ -39,7 +40,11 @@ export function SpendingDonut({ slices, currency }: Props) {
     .join("; ");
 
   return (
-    <View className="flex-row items-center gap-5 mt-4" accessible accessibilityLabel={`Spending by category: ${summary}`}>
+    <View
+      className="flex-row items-center gap-5 mt-4"
+      accessible
+      accessibilityLabel={`Spending by category: ${summary}`}
+    >
       <Svg width={SIZE} height={SIZE}>
         <G rotation={-90} origin={`${SIZE / 2}, ${SIZE / 2}`}>
           {arcs.map((arc) =>

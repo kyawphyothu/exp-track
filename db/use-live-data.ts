@@ -2,13 +2,7 @@ import { addDatabaseChangeListener } from "expo-sqlite";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export type TableName =
-  | "currencies"
-  | "accounts"
-  | "categories"
-  | "transactions"
-  | "budgets"
-  | "recurring_rules"
-  | "settings";
+  "currencies" | "accounts" | "categories" | "transactions" | "budgets" | "recurring_rules" | "settings";
 
 export type LiveData<T> = {
   data: T | undefined;

@@ -13,11 +13,5 @@ export const EMPTY_FLOWS: AccountFlows = {
 };
 
 export function balanceOf(openingMinor: number, flows: AccountFlows): number {
-  return (
-    openingMinor +
-    flows.incomeMinor -
-    flows.expenseMinor -
-    flows.transferOutMinor +
-    flows.transferInMinor
-  );
+  return openingMinor + flows.incomeMinor - flows.expenseMinor - flows.transferOutMinor + flows.transferInMinor;
 }

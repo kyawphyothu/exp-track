@@ -11,17 +11,17 @@ How code is written in this repo. Read `docs/ARCHITECTURE.md` first for how the 
 
 ## Where code goes
 
-| What | Where |
-|---|---|
-| A route | `app/…` (thin: parse params, render a screen) |
-| A screen or feature-specific component | `features/<feature>/components/` |
-| Reading data | `features/<feature>/queries.ts` |
-| Writing data | `features/<feature>/mutations.ts` |
-| Live hooks for screens | `features/<feature>/use-<thing>.ts` |
-| Form validation | `features/<feature>/schema.ts` (zod) |
-| UI used by more than one feature | `components/common/` and export it from `index.ts` |
-| Pure logic with no React or DB | `lib/` with a test in `lib/__tests__/` |
-| Colors and fonts for JS props | `theme/tokens.ts` |
+| What                                   | Where                                              |
+| -------------------------------------- | -------------------------------------------------- |
+| A route                                | `app/…` (thin: parse params, render a screen)      |
+| A screen or feature-specific component | `features/<feature>/components/`                   |
+| Reading data                           | `features/<feature>/queries.ts`                    |
+| Writing data                           | `features/<feature>/mutations.ts`                  |
+| Live hooks for screens                 | `features/<feature>/use-<thing>.ts`                |
+| Form validation                        | `features/<feature>/schema.ts` (zod)               |
+| UI used by more than one feature       | `components/common/` and export it from `index.ts` |
+| Pure logic with no React or DB         | `lib/` with a test in `lib/__tests__/`             |
+| Colors and fonts for JS props          | `theme/tokens.ts`                                  |
 
 Before adding a component, check `components/common/index.ts`. Screens are built from those parts: `Screen`, `ListRow`, `AmountText`, `TotalRow`, `SelectField`, `MoneyInput`, `DateField`, `ConfirmDialog`, `EmptyState`, `LoadingState`, `ErrorState` and the rest.
 

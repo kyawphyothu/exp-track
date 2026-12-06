@@ -33,12 +33,7 @@ export const AppText = forwardRef<ComponentRef<typeof Text>, AppTextProps>(funct
     <Text
       ref={ref}
       className={`${toneClass[tone]} ${className ?? ""}`}
-      style={[
-        styles[variant],
-        numeric && styles.numeric,
-        align ? { textAlign: align } : null,
-        style,
-      ]}
+      style={[styles[variant], numeric && styles.numeric, align ? { textAlign: align } : null, style]}
       maxFontSizeMultiplier={1.6}
       {...props}
     />

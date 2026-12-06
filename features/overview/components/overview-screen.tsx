@@ -2,14 +2,7 @@ import { useRouter } from "expo-router";
 import { useMemo } from "react";
 import { ScrollView, View } from "react-native";
 
-import {
-  AddFab,
-  EmptyState,
-  ErrorState,
-  LoadingState,
-  Screen,
-  SectionHeader,
-} from "@/components/common";
+import { AddFab, EmptyState, ErrorState, LoadingState, Screen, SectionHeader } from "@/components/common";
 import { useAccounts } from "@/features/accounts/use-accounts";
 import { BudgetRow } from "@/features/budgets/components/budget-row";
 import { useBudgets } from "@/features/budgets/use-budgets";
@@ -32,24 +25,11 @@ export function OverviewScreen() {
   const budgets = useBudgets(month);
   const upcoming = useUpcomingRules(3);
 
-  if (accounts.isLoading || monthRows.isLoading)
-    return <LoadingState label="Loading overview" />;
+  if (accounts.isLoading || monthRows.isLoading) return <LoadingState label="Loading overview" />;
   if (accounts.error)
-    return (
-      <ErrorState
-        title="Couldn't load your accounts"
-        error={accounts.error}
-        onRetry={accounts.reload}
-      />
-    );
+    return <ErrorState title="Couldn't load your accounts" error={accounts.error} onRetry={accounts.reload} />;
   if (monthRows.error)
-    return (
-      <ErrorState
-        title="Couldn't load this month"
-        error={monthRows.error}
-        onRetry={monthRows.reload}
-      />
-    );
+    return <ErrorState title="Couldn't load this month" error={monthRows.error} onRetry={monthRows.reload} />;
 
   if (!accounts.data?.length) {
     return (
@@ -73,14 +53,8 @@ export function OverviewScreen() {
 
   return (
     <View className="flex-1 bg-background">
-      <ScrollView
-        className="flex-1"
-        contentContainerClassName="px-4 pt-3 pb-28"
-      >
-        <MonthSummary
-          rows={monthRows.data ?? []}
-          monthLabel={formatMonth(month)}
-        />
+      <ScrollView className="flex-1" contentContainerClassName="px-4 pt-3 pb-28">
+        <MonthSummary rows={monthRows.data ?? []} monthLabel={formatMonth(month)} />
 
         {closestBudgets.length ? (
           <>
@@ -134,10 +108,7 @@ export function OverviewScreen() {
           />
         )}
       </ScrollView>
-      <AddFab
-        label="Add entry"
-        onPress={() => router.push("/transaction/new")}
-      />
+      <AddFab label="Add entry" onPress={() => router.push("/transaction/new")} />
     </View>
   );
 }

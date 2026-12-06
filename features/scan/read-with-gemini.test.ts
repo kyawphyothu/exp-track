@@ -86,12 +86,16 @@ describe("geminiError", () => {
   });
 
   it("says the key was rejected on Google's classic bad-key 400", () => {
-    const body = { error: { code: 400, message: "API key not valid. Please pass a valid API key.", status: "INVALID_ARGUMENT" } };
+    const body = {
+      error: { code: 400, message: "API key not valid. Please pass a valid API key.", status: "INVALID_ARGUMENT" },
+    };
     expect(geminiError(400, body).message).toMatch(/rejected/);
   });
 
   it("reads the error inside the array Google wraps some replies in", () => {
-    const body = [{ error: { code: 400, message: "API key not valid. Please pass a valid API key.", status: "INVALID_ARGUMENT" } }];
+    const body = [
+      { error: { code: 400, message: "API key not valid. Please pass a valid API key.", status: "INVALID_ARGUMENT" } },
+    ];
     expect(geminiError(400, body).message).toMatch(/rejected/);
   });
 

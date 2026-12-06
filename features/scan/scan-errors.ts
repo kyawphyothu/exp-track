@@ -15,10 +15,14 @@ export function toScanError(e: unknown): Error {
     return new UserError("That API key was rejected. Check it in More, Receipt scanning.");
   }
   if (e instanceof Anthropic.PaymentRequiredError) {
-    return new UserError("Your Anthropic account has no credit left. Add credit at console.anthropic.com under Billing.");
+    return new UserError(
+      "Your Anthropic account has no credit left. Add credit at console.anthropic.com under Billing.",
+    );
   }
   if (e instanceof Anthropic.PermissionDeniedError) {
-    return new UserError("This API key isn't allowed to make this request. Check its workspace at console.anthropic.com.");
+    return new UserError(
+      "This API key isn't allowed to make this request. Check its workspace at console.anthropic.com.",
+    );
   }
   if (e instanceof Anthropic.NotFoundError) {
     return new UserError("Your Anthropic account doesn't have access to the scanning model yet.");

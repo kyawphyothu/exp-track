@@ -25,9 +25,7 @@ export function EmptyState({ icon, title, message, action, compact }: EmptyProps
       <AppText tone="muted" align="center" className="mt-1">
         {message}
       </AppText>
-      {action ? (
-        <AppButton label={action.label} onPress={action.onPress} variant="outline" className="mt-4" />
-      ) : null}
+      {action ? <AppButton label={action.label} onPress={action.onPress} variant="outline" className="mt-4" /> : null}
     </View>
   );
 }

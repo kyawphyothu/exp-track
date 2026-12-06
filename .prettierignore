@@ -1,0 +1,9 @@
+# Generated or vendored; .gitignore entries are skipped too.
+package-lock.json
+skills-lock.json
+drizzle/
+assets/
+android/
+ios/
+.agents/
+.claude/

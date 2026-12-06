@@ -16,7 +16,10 @@ export function ProgressBar({ value, accessibilityLabel }: Props) {
       accessibilityLabel={accessibilityLabel}
       accessibilityValue={{ min: 0, max: 100, now: Math.round(Math.min(value, 1) * 100) }}
     >
-      <View className={`h-full ${over ? "bg-expense" : value > 0.85 ? "bg-foreground" : "bg-primary"}`} style={{ width }} />
+      <View
+        className={`h-full ${over ? "bg-expense" : value > 0.85 ? "bg-foreground" : "bg-primary"}`}
+        style={{ width }}
+      />
     </View>
   );
 }

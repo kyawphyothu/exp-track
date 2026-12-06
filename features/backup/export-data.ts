@@ -24,7 +24,18 @@ async function shareText(fileName: string, content: string, mimeType: string, di
 export async function exportCsv(): Promise<number> {
   const rows = await listTransactions();
   if (rows.length === 0) throw new UserError("There are no entries to export yet.");
-  const header = ["Date", "Type", "Amount", "Currency", "Account", "Category", "To account", "Amount received", "Received currency", "Note"];
+  const header = [
+    "Date",
+    "Type",
+    "Amount",
+    "Currency",
+    "Account",
+    "Category",
+    "To account",
+    "Amount received",
+    "Received currency",
+    "Note",
+  ];
   const body = rows.map((t) => [
     dayKey(t.occurredAt),
     t.kind,

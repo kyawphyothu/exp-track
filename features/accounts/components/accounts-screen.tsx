@@ -22,14 +22,7 @@ export function AccountsScreen() {
   const { data, error, isLoading, reload } = useAccounts();
 
   if (isLoading) return <LoadingState label="Loading accounts" />;
-  if (error)
-    return (
-      <ErrorState
-        title="Couldn't load accounts"
-        error={error}
-        onRetry={reload}
-      />
-    );
+  if (error) return <ErrorState title="Couldn't load accounts" error={error} onRetry={reload} />;
 
   const accounts = data ?? [];
   const sections = ACCOUNT_TYPES.map((type) => ({
@@ -76,12 +69,7 @@ export function AccountsScreen() {
           />
         }
         renderSectionHeader={({ section }) => (
-          <AppText
-            variant="label"
-            tone="muted"
-            className="pt-6 pb-1"
-            accessibilityRole="header"
-          >
+          <AppText variant="label" tone="muted" className="pt-6 pb-1" accessibilityRole="header">
             {section.title}
           </AppText>
         )}
@@ -90,14 +78,7 @@ export function AccountsScreen() {
             title={item.name}
             subtitle={item.note ?? item.currency.code}
             icon={ACCOUNT_TYPE_META[item.type].icon}
-            trailing={
-              <AmountText
-                minor={item.balanceMinor}
-                currency={item.currency}
-                signed
-                align="right"
-              />
-            }
+            trailing={<AmountText minor={item.balanceMinor} currency={item.currency} signed align="right" />}
             onPress={() =>
               router.push({
                 pathname: "/account/[id]",

@@ -19,7 +19,14 @@ export function CategoryEditScreen({ id }: { id: number }) {
   if (isLoading) return <LoadingState label="Loading category" />;
   if (error) return <ErrorState title="Couldn't load this category" error={error} onRetry={reload} />;
   if (!category) {
-    return <ErrorState title="Category not found" error="It may have been deleted." onRetry={() => router.back()} retryLabel="Go back" />;
+    return (
+      <ErrorState
+        title="Category not found"
+        error="It may have been deleted."
+        onRetry={() => router.back()}
+        retryLabel="Go back"
+      />
+    );
   }
 
   const toggleArchive = async () => {
@@ -71,7 +78,12 @@ export function CategoryEditScreen({ id }: { id: number }) {
           icon={category.archivedAt ? "unarchive" : "archive"}
           onPress={toggleArchive}
         />
-        <AppButton label="Delete category" variant="ghost" icon="delete-outline" onPress={() => setConfirmDelete(true)} />
+        <AppButton
+          label="Delete category"
+          variant="ghost"
+          icon="delete-outline"
+          onPress={() => setConfirmDelete(true)}
+        />
       </View>
       <ConfirmDialog
         open={confirmDelete}

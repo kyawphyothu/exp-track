@@ -2,7 +2,16 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { FlatList } from "react-native";
 
-import { AppText, ConfirmDialog, EmptyState, ErrorState, IconButton, ListRow, LoadingState, Screen } from "@/components/common";
+import {
+  AppText,
+  ConfirmDialog,
+  EmptyState,
+  ErrorState,
+  IconButton,
+  ListRow,
+  LoadingState,
+  Screen,
+} from "@/components/common";
 import type { Currency } from "@/db/schema";
 import { errorMessage } from "@/lib/errors";
 import { notify } from "@/lib/notify";
@@ -56,7 +65,14 @@ export function CurrencyListScreen() {
           <ListRow
             title={item.name}
             subtitle={`${item.code} · ${item.symbol} · ${item.decimals} decimals`}
-            trailing={<IconButton icon="delete-outline" label={`Remove ${item.code}`} onPress={() => setPending(item)} color="mutedForeground" />}
+            trailing={
+              <IconButton
+                icon="delete-outline"
+                label={`Remove ${item.code}`}
+                onPress={() => setPending(item)}
+                color="mutedForeground"
+              />
+            }
           />
         )}
       />

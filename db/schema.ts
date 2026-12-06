@@ -1,12 +1,5 @@
 import { relations, sql } from "drizzle-orm";
-import {
-  check,
-  index,
-  integer,
-  sqliteTable,
-  text,
-  uniqueIndex,
-} from "drizzle-orm/sqlite-core";
+import { check, index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 export const ACCOUNT_TYPES = ["cash", "bank", "card", "ewallet", "savings", "other"] as const;
 export type AccountType = (typeof ACCOUNT_TYPES)[number];

@@ -42,7 +42,8 @@ export function ReportsScreen() {
   const flows = useMonthlyFlows(month, currency?.id ?? null);
 
   if (currencies.isLoading || defaultCode.isLoading) return <LoadingState label="Loading reports" />;
-  if (currencies.error) return <ErrorState title="Couldn't load reports" error={currencies.error} onRetry={currencies.reload} />;
+  if (currencies.error)
+    return <ErrorState title="Couldn't load reports" error={currencies.error} onRetry={currencies.reload} />;
   if (!currency) {
     return (
       <Screen>
@@ -66,11 +67,11 @@ export function ReportsScreen() {
 
       {list.length > 1 ? (
         <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        className="-mx-4"
-        contentContainerClassName="gap-2 py-2 px-4"
-      >
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          className="-mx-4"
+          contentContainerClassName="gap-2 py-2 px-4"
+        >
           {list.map((c) => (
             <Chip
               key={c.id}
@@ -102,7 +103,12 @@ export function ReportsScreen() {
       ) : (
         <>
           <CategoryBars slices={slices} totalMinor={total} currency={currency} kind={kind} />
-          <TotalRow label={kind === "expense" ? "Total spent" : "Total earned"} minor={total} currency={currency} emphasis />
+          <TotalRow
+            label={kind === "expense" ? "Total spent" : "Total earned"}
+            minor={total}
+            currency={currency}
+            emphasis
+          />
         </>
       )}
 

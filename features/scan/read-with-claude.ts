@@ -10,7 +10,11 @@ import { toScanError } from "./scan-errors";
 // Haiku keeps each scan to a fraction of a cent; a receipt is a short, structured read.
 const MODEL = "claude-haiku-5-5";
 
-export async function readWithClaude(apiKey: string, imageBase64: string, context: ReceiptContext): Promise<ReceiptReading> {
+export async function readWithClaude(
+  apiKey: string,
+  imageBase64: string,
+  context: ReceiptContext,
+): Promise<ReceiptReading> {
   const client = new Anthropic({ apiKey, maxRetries: 1, timeout: 90_000 });
   let message;
   try {

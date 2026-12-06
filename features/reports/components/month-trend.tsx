@@ -6,15 +6,7 @@ import { formatMoney, type MoneyFormat } from "@/lib/money";
 
 import type { MonthFlow } from "../queries";
 
-function Bar({
-  value,
-  max,
-  className,
-}: {
-  value: number;
-  max: number;
-  className: string;
-}) {
+function Bar({ value, max, className }: { value: number; max: number; className: string }) {
   const width = `${max > 0 ? Math.round((value / max) * 100) : 0}%` as const;
   return (
     <View className="h-2 rounded-full bg-muted overflow-hidden">
@@ -33,10 +25,7 @@ export function MonthTrend({
   currency: MoneyFormat;
   selected: Date;
 }) {
-  const max = Math.max(
-    0,
-    ...flows.flatMap((f) => [f.earnedMinor, f.spentMinor]),
-  );
+  const max = Math.max(0, ...flows.flatMap((f) => [f.earnedMinor, f.spentMinor]));
   return (
     <View>
       {flows.map((f) => {
@@ -50,11 +39,7 @@ export function MonthTrend({
             accessible
             accessibilityLabel={`${formatShortMonth(f.month)}: earned ${earned}, spent ${spent}`}
           >
-            <AppText
-              variant="label"
-              tone={current ? "default" : "muted"}
-              className="w-16"
-            >
+            <AppText variant="label" tone={current ? "default" : "muted"} className="w-16">
               {formatShortMonth(f.month)}
             </AppText>
             <View className="flex-1 gap-1">
@@ -62,20 +47,10 @@ export function MonthTrend({
               <Bar value={f.spentMinor} max={max} className="bg-expense" />
             </View>
             <View className="w-28 items-end">
-              <AppText
-                variant="caption"
-                tone="income"
-                numeric
-                numberOfLines={1}
-              >
+              <AppText variant="caption" tone="income" numeric numberOfLines={1}>
                 {earned}
               </AppText>
-              <AppText
-                variant="caption"
-                tone="expense"
-                numeric
-                numberOfLines={1}
-              >
+              <AppText variant="caption" tone="expense" numeric numberOfLines={1}>
                 {spent}
               </AppText>
             </View>

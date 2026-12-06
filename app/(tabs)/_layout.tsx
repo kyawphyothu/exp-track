@@ -30,7 +30,9 @@ function tabIcon(name: IconName) {
 export default function TabsLayout() {
   const palette = usePalette();
   const router = useRouter();
-  const scanButton = () => <IconButton icon="document-scanner" label="Scan receipt" onPress={() => router.push("/scan")} />;
+  const scanButton = () => (
+    <IconButton icon="document-scanner" label="Scan receipt" onPress={() => router.push("/scan")} />
+  );
   return (
     <Tabs
       screenOptions={{

@@ -33,7 +33,8 @@ export function NewTransactionScreen({ params }: { params: NewTransactionParams 
   const accounts = useAccounts(false);
   const defaultCode = useDefaultCurrencyCode();
   // The form reads its starting values once, so wait for the default account before showing it.
-  if (!params.accountId && (accounts.isLoading || defaultCode.isLoading)) return <LoadingState label="Loading accounts" />;
+  if (!params.accountId && (accounts.isLoading || defaultCode.isLoading))
+    return <LoadingState label="Loading accounts" />;
 
   const defaultAccount = pickDefault(accounts.data ?? [], defaultCode.data, (a) => a.currency.code);
   const initial: TransactionFormValues = {
@@ -77,7 +78,15 @@ export function EditTransactionScreen({ id }: { id: number }) {
 
   if (isLoading) return <LoadingState label="Loading entry" />;
   if (error) return <ErrorState title="Couldn't load this entry" error={error} onRetry={reload} />;
-  if (!data) return <ErrorState title="Entry not found" error="It may have been deleted." onRetry={() => router.back()} retryLabel="Go back" />;
+  if (!data)
+    return (
+      <ErrorState
+        title="Entry not found"
+        error="It may have been deleted."
+        onRetry={() => router.back()}
+        retryLabel="Go back"
+      />
+    );
 
   const initial: TransactionFormValues = {
     kind: data.kind,
@@ -117,7 +126,12 @@ export function EditTransactionScreen({ id }: { id: number }) {
         }}
         footer={
           <View className="mt-3">
-            <AppButton label="Delete entry" variant="ghost" icon="delete-outline" onPress={() => setConfirmDelete(true)} />
+            <AppButton
+              label="Delete entry"
+              variant="ghost"
+              icon="delete-outline"
+              onPress={() => setConfirmDelete(true)}
+            />
           </View>
         }
       />

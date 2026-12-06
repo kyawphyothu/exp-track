@@ -7,7 +7,10 @@ export const BACKUP_VERSION = 1;
 const id = z.number().int().positive();
 const minor = z.number().int();
 // Dates travel as epoch milliseconds so the file never depends on time-zone parsing.
-const timestamp = z.number().int().transform((ms) => new Date(ms));
+const timestamp = z
+  .number()
+  .int()
+  .transform((ms) => new Date(ms));
 const optionalTimestamp = timestamp.nullable();
 
 export const backupSchema = z.object({
@@ -16,7 +19,13 @@ export const backupSchema = z.object({
   version: z.literal(BACKUP_VERSION),
   exportedAt: z.number().int(),
   currencies: z.array(
-    z.object({ id, code: z.string().min(1), name: z.string(), symbol: z.string(), decimals: z.number().int().min(0).max(4) }),
+    z.object({
+      id,
+      code: z.string().min(1),
+      name: z.string(),
+      symbol: z.string(),
+      decimals: z.number().int().min(0).max(4),
+    }),
   ),
   categories: z.array(
     z.object({

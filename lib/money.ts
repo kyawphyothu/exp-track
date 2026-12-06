@@ -19,9 +19,7 @@ function numberFormat(decimals: number): Intl.NumberFormat {
   return formatter;
 }
 
-export type ParseResult =
-  | { ok: true; minor: number }
-  | { ok: false; error: string };
+export type ParseResult = { ok: true; minor: number } | { ok: false; error: string };
 
 /** Parses user input like "1,234.5" into integer minor units for a currency. */
 export function parseAmount(input: string, decimals: number): ParseResult {
@@ -47,7 +45,9 @@ export function minorToInput(minor: number, decimals: number): string {
   if (decimals === 0) return String(minor);
   const abs = Math.abs(minor);
   const whole = Math.floor(abs / 10 ** decimals);
-  const fraction = String(abs % 10 ** decimals).padStart(decimals, "0").replace(/0+$/, "");
+  const fraction = String(abs % 10 ** decimals)
+    .padStart(decimals, "0")
+    .replace(/0+$/, "");
   const text = fraction ? `${whole}.${fraction}` : String(whole);
   return minor < 0 ? `-${text}` : text;
 }
@@ -55,11 +55,7 @@ export function minorToInput(minor: number, decimals: number): string {
 type SignMode = "auto" | "always" | "never";
 
 /** "$1,234.50", "K 15,000", "−$3.00". Symbols ending in a letter get a space. */
-export function formatMoney(
-  minor: number,
-  currency: MoneyFormat,
-  sign: SignMode = "auto",
-): string {
+export function formatMoney(minor: number, currency: MoneyFormat, sign: SignMode = "auto"): string {
   const value = Math.abs(minor) / 10 ** currency.decimals;
   const digits = numberFormat(currency.decimals).format(value);
   const gap = /\p{L}$/u.test(currency.symbol) ? " " : "";

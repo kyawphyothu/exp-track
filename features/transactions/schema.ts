@@ -17,7 +17,8 @@ export const transactionFormSchema = z
   .superRefine((v, ctx) => {
     if (!v.accountId) ctx.addIssue({ code: "custom", path: ["accountId"], message: "Choose an account" });
     if (v.kind === "transfer") {
-      if (!v.toAccountId) ctx.addIssue({ code: "custom", path: ["toAccountId"], message: "Choose where the money goes" });
+      if (!v.toAccountId)
+        ctx.addIssue({ code: "custom", path: ["toAccountId"], message: "Choose where the money goes" });
       else if (v.toAccountId === v.accountId)
         ctx.addIssue({ code: "custom", path: ["toAccountId"], message: "Pick a different account" });
     } else if (!v.categoryId) {

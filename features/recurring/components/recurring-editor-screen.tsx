@@ -89,7 +89,12 @@ export function EditRecurringScreen({ id }: { id: number }) {
   if (error) return <ErrorState title="Couldn't load this recurring entry" error={error} onRetry={reload} />;
   if (!data) {
     return (
-      <ErrorState title="Recurring entry not found" error="It may have been deleted." onRetry={() => router.back()} retryLabel="Go back" />
+      <ErrorState
+        title="Recurring entry not found"
+        error="It may have been deleted."
+        onRetry={() => router.back()}
+        retryLabel="Go back"
+      />
     );
   }
   return <EditRecurringForm rule={data} />;
@@ -110,7 +115,8 @@ function EditRecurringForm({ rule }: { rule: RuleView }) {
     accountId: rule.account.id,
     categoryId: rule.category?.id ?? null,
     toAccountId: rule.toAccount?.id ?? null,
-    toAmount: rule.toAmountMinor != null && rule.toCurrency ? minorToInput(rule.toAmountMinor, rule.toCurrency.decimals) : "",
+    toAmount:
+      rule.toAmountMinor != null && rule.toCurrency ? minorToInput(rule.toAmountMinor, rule.toCurrency.decimals) : "",
     occurredAt: rule.startDate,
     note: rule.note ?? "",
   };
@@ -127,14 +133,21 @@ function EditRecurringForm({ rule }: { rule: RuleView }) {
         initial={initial}
         submitLabel="Save changes"
         dateLabel="First date"
-        scheduleSlot={<ScheduleFields value={schedule} onChange={setSchedule} intervalError={intervalError} showPause />}
+        scheduleSlot={
+          <ScheduleFields value={schedule} onChange={setSchedule} intervalError={intervalError} showPause />
+        }
         onSubmit={async (values) => {
           await saveRule(values, validate(), rule.id);
           afterSave(router, "Recurring entry updated");
         }}
         footer={
           <View className="mt-3">
-            <AppButton label="Delete recurring entry" variant="ghost" icon="delete-outline" onPress={() => setConfirmDelete(true)} />
+            <AppButton
+              label="Delete recurring entry"
+              variant="ghost"
+              icon="delete-outline"
+              onPress={() => setConfirmDelete(true)}
+            />
           </View>
         }
       />

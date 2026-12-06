@@ -15,7 +15,9 @@ export async function pickPhoto(source: PhotoSource): Promise<PickedPhoto | null
   }
   const options: ImagePicker.ImagePickerOptions = { mediaTypes: ["images"], quality: 1 };
   const result =
-    source === "camera" ? await ImagePicker.launchCameraAsync(options) : await ImagePicker.launchImageLibraryAsync(options);
+    source === "camera"
+      ? await ImagePicker.launchCameraAsync(options)
+      : await ImagePicker.launchImageLibraryAsync(options);
   const asset = result.canceled ? undefined : result.assets[0];
   return asset ? { uri: asset.uri, width: asset.width, height: asset.height } : null;
 }

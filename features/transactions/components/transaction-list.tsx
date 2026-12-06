@@ -17,13 +17,7 @@ type Props = {
   withFab?: boolean;
 };
 
-export function TransactionList({
-  rows,
-  perspectiveAccountId,
-  header,
-  empty,
-  withFab,
-}: Props) {
+export function TransactionList({ rows, perspectiveAccountId, header, empty, withFab }: Props) {
   const sections = groupByDay(rows, perspectiveAccountId);
   return (
     <SectionList
@@ -39,17 +33,10 @@ export function TransactionList({
           <AppText variant="label" accessibilityRole="header">
             {formatDayHeading(section.date)}
           </AppText>
-          {section.net.length ? (
-            <CurrencyAmounts amounts={section.net} />
-          ) : null}
+          {section.net.length ? <CurrencyAmounts amounts={section.net} /> : null}
         </View>
       )}
-      renderItem={({ item }) => (
-        <TransactionRow
-          item={item}
-          perspectiveAccountId={perspectiveAccountId}
-        />
-      )}
+      renderItem={({ item }) => <TransactionRow item={item} perspectiveAccountId={perspectiveAccountId} />}
     />
   );
 }

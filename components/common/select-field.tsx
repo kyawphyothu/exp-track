@@ -1,14 +1,12 @@
 import { useState } from "react";
 import { Pressable } from "react-native";
 
-
 import { AppText } from "./app-text";
 import { FormField } from "./form-field";
 import { Icon } from "./icon";
 import { OptionSheet, type SelectOption } from "./option-sheet";
 
 export type { SelectOption };
-
 
 type Props<T extends string | number> = {
   label: string;
@@ -54,10 +52,18 @@ export function SelectField<T extends string | number>({
         }`}
       >
         {selected?.icon ? <Icon name={selected.icon} size={20} color="mutedForeground" /> : null}
-        <AppText className={`flex-1 ${selected?.icon ? "ml-2" : ""}`} tone={selected ? "default" : "muted"} numberOfLines={1}>
+        <AppText
+          className={`flex-1 ${selected?.icon ? "ml-2" : ""}`}
+          tone={selected ? "default" : "muted"}
+          numberOfLines={1}
+        >
           {selected?.label ?? placeholder}
         </AppText>
-        {disabled ? <Icon name="lock-outline" size={18} color="mutedForeground" /> : <Icon name="expand-more" color="mutedForeground" />}
+        {disabled ? (
+          <Icon name="lock-outline" size={18} color="mutedForeground" />
+        ) : (
+          <Icon name="expand-more" color="mutedForeground" />
+        )}
       </Pressable>
 
       <OptionSheet

@@ -4,14 +4,7 @@ import { useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { View } from "react-native";
 
-import {
-  AppButton,
-  AppText,
-  MoneyInput,
-  SelectField,
-  SwitchRow,
-  TextField,
-} from "@/components/common";
+import { AppButton, AppText, MoneyInput, SelectField, SwitchRow, TextField } from "@/components/common";
 import { ACCOUNT_TYPES } from "@/db/schema";
 import { useCurrencies } from "@/features/currencies/use-currencies";
 import { errorMessage } from "@/lib/errors";
@@ -32,12 +25,7 @@ const typeOptions = ACCOUNT_TYPES.map((t) => ({
   icon: ACCOUNT_TYPE_META[t].icon,
 }));
 
-export function AccountForm({
-  initial,
-  currencyLocked,
-  submitLabel,
-  onSubmit,
-}: Props) {
+export function AccountForm({ initial, currencyLocked, submitLabel, onSubmit }: Props) {
   const router = useRouter();
   const { data: currencies } = useCurrencies();
   const [formError, setFormError] = useState<string>();
@@ -82,12 +70,7 @@ export function AccountForm({
         control={control}
         name="type"
         render={({ field }) => (
-          <SelectField
-            label="Type"
-            value={field.value}
-            options={typeOptions}
-            onChange={field.onChange}
-          />
+          <SelectField label="Type" value={field.value} options={typeOptions} onChange={field.onChange} />
         )}
       />
       <Controller
@@ -105,11 +88,7 @@ export function AccountForm({
             disabled={currencyLocked}
             placeholder="Choose a currency"
             error={errors.currencyId?.message}
-            hint={
-              currencyLocked
-                ? "Locked because this account has entries."
-                : undefined
-            }
+            hint={currencyLocked ? "Locked because this account has entries." : undefined}
             footerAction={
               currencyLocked
                 ? undefined
@@ -159,11 +138,7 @@ export function AccountForm({
         )}
       />
       {formError ? (
-        <AppText
-          tone="expense"
-          className="mb-3"
-          accessibilityLiveRegion="polite"
-        >
+        <AppText tone="expense" className="mb-3" accessibilityLiveRegion="polite">
           {formError}
         </AppText>
       ) : null}
