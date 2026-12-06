@@ -1,4 +1,4 @@
-# Ledger
+# BillFly
 
 A personal expense tracker for Android. It keeps every account, expense, income and transfer in a ledger on your phone. No sign-up, no server, no ads.
 
@@ -10,6 +10,7 @@ A personal expense tracker for Android. It keeps every account, expense, income 
 - **Budgets**: a monthly limit per category, with what's left for the month.
 - **Recurring entries**: rent, salary, phone plans. Due entries are added when you open the app, including any you missed while it was closed.
 - **Reports**: where the money went (or came from) each month by category, and the last six months of earned against spent.
+- **Receipt scanning**: photograph a receipt, bill or payment slip and BillFly fills in a new entry (amount, currency, date, shop, category) for you to check and save. Uses Claude with your own Anthropic API key.
 - **Backup and export**: export entries to CSV for a spreadsheet, save a full backup file, and restore it on a new phone.
 - **Light and dark**: follows the system, or pick one in More.
 
@@ -31,11 +32,15 @@ npm start
 
 Press `a` to open it on a running emulator, or scan the QR code with Expo Go on your phone.
 
-In development builds, More has a "Load sample data" row that fills the app with three months of example entries.
+In development builds, More has a "Load sample data" row that fills the app with three months of example entries, and a "Delete all data" row that puts the app back to its first-launch state.
+
+### Receipt scanning setup
+
+Scanning needs an Anthropic API key. Create one at [console.anthropic.com](https://console.anthropic.com) under API keys, then paste it in **More → Receipt scanning**. Each scan uses a small amount of your API credit.
 
 ## Install it as an app
 
-Expo Go is for development. To keep Ledger on your phone, build an APK.
+Expo Go is for development. To keep BillFly on your phone, build an APK.
 
 **With EAS (no Android toolchain needed):** create a free Expo account, then:
 
@@ -56,6 +61,8 @@ The app icon and splash image are still the Expo placeholders. Replace `assets/i
 ## Your data
 
 Everything is stored in `ledger.db` inside the app's private storage. Uninstalling the app deletes it. Save a backup from **More → Backup & export** and keep the file somewhere safe (Drive, email to yourself). Restoring replaces everything in the app with the backup's contents.
+
+The one exception to "nothing leaves the phone" is receipt scanning: each photo you scan is sent to Anthropic to be read. Your API key is kept in Android's secure storage and is never written to backups or exports.
 
 ## Scripts
 

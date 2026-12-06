@@ -6,7 +6,7 @@ Where everything lives. For how it works, see `ARCHITECTURE.md`.
 
 | Path | What it is |
 |---|---|
-| `app.json` | Expo config: app name "Ledger", Android package `com.exptrack.app`, splash colors, plugins. |
+| `app.json` | Expo config: app name "BillFly", Android package `com.billfly.app`, splash colors, plugins. |
 | `eas.json` | EAS build profiles. `preview` builds an installable APK; `production` builds an app bundle. |
 | `babel.config.js` | `@/` import alias, raw `.sql` imports for migrations, worklets plugin. |
 | `metro.config.js` | Adds `.sql` as a source extension and wires NativeWind. |
@@ -20,13 +20,13 @@ Where everything lives. For how it works, see `ARCHITECTURE.md`.
 | Route file | Screen |
 |---|---|
 | `_layout.tsx` | Fonts, splash, database gate, theme, recurring runner, stack titles. |
-| `(tabs)/_layout.tsx` | Bottom tabs and their icons; "+" in the Accounts header. |
+| `(tabs)/_layout.tsx` | Bottom tabs and their icons; "+" in the Accounts header; scan button in the Overview and Entries headers. |
 | `(tabs)/index.tsx` | Overview |
 | `(tabs)/transactions.tsx` | Entries list with filters |
 | `(tabs)/reports.tsx` | Reports |
 | `(tabs)/accounts.tsx` | Accounts and net worth |
-| `(tabs)/more.tsx` | Links to settings screens, appearance, about, sample data (dev builds) |
-| `transaction/new.tsx`, `transaction/[id].tsx` | Add or edit an entry. `new` accepts `kind`, `accountId`, `toAccountId`, `amount`. |
+| `(tabs)/more.tsx` | Links to settings screens, appearance, about, sample data and delete all data (dev builds) |
+| `transaction/new.tsx`, `transaction/[id].tsx` | Add or edit an entry. `new` accepts `kind`, `accountId`, `toAccountId`, `categoryId`, `amount`, `occurredAt` (epoch ms), `note` and `source=scan`. |
 | `account/new.tsx`, `account/[id]/index.tsx`, `account/[id]/edit.tsx` | Add, view, edit an account |
 | `archived-accounts.tsx` | Archived accounts |
 | `categories/index.tsx`, `categories/new.tsx`, `categories/[id].tsx` | Category list, add (`?kind=income`), edit |
@@ -34,6 +34,8 @@ Where everything lives. For how it works, see `ARCHITECTURE.md`.
 | `recurring/index.tsx`, `recurring/new.tsx`, `recurring/[id].tsx` | Recurring entries |
 | `currencies/index.tsx`, `currencies/add.tsx` | Currencies in use; add from the catalog |
 | `backup.tsx` | CSV export, backup, restore |
+| `scan.tsx` | Take or choose a receipt photo and read it |
+| `scan-settings.tsx` | Save or remove the Anthropic API key |
 | `+not-found.tsx` | Unknown links |
 
 ## `features/`: one folder per feature
@@ -51,6 +53,7 @@ Each feature follows the same shape where it applies: `queries.ts` (reads), `mut
 | `reports/` | Category breakdown and six-month trend queries, bar components. |
 | `backup/` | `backup-format.ts` (versioned zod schema), `export-data.ts` (CSV and JSON via share sheet), `restore-data.ts`. |
 | `settings/` | Key/value settings and the theme preference. |
+| `scan/` | Receipt scanning: `pick-photo.ts`, `prepare-image.ts`, `read-receipt.ts` (Claude API), `map-receipt.ts` (reply to form values), `scan-errors.ts` (API errors and key checks), `api-key-store.ts` (secure storage). |
 | `overview/` | The home tab: this month's totals, budgets, upcoming recurring, latest entries. |
 
 ## `components/`
@@ -69,10 +72,13 @@ Each feature follows the same shape where it applies: `queries.ts` (reads), `mut
 | `database-provider.tsx` | Runs migrations before rendering the app. |
 | `use-live-data.ts` | Hook that re-runs a query when any listed table changes. |
 | `sample-data.ts` | Three months of demo data, offered in development builds only. |
+| `clear-data.ts` | `clearAllTables`, shared by restore and reset. |
+| `default-data.ts` | First-launch currencies and categories, mirroring the seed migrations. |
+| `reset-data.ts` | Development-only reset to the first-launch state. |
 
 ## `drizzle/`
 
-Generated migrations. `0000_init.sql` creates the tables, `0001_seed.sql` (custom) seeds currencies and categories, `migrations.js` bundles them for the app.
+Generated migrations. `0000_init.sql` creates the tables, `0001_seed.sql` (custom) seeds currencies and categories, `0002_add-thb.sql` adds THB, `migrations.js` bundles them for the app.
 
 ## `lib/`
 

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { View } from "react-native";
 
 import { AppText, ConfirmDialog, ListRow, Screen, SectionHeader, type IconName } from "@/components/common";
+import { resetAllData } from "@/db/reset-data";
 import { loadSampleData } from "@/db/sample-data";
 import { AppearanceControl } from "@/features/settings/components/appearance-control";
 import { errorMessage } from "@/lib/errors";
@@ -15,12 +16,14 @@ const LINKS: { title: string; subtitle: string; icon: IconName; href: Href }[] =
   { title: "Recurring", subtitle: "Rent, salary and other repeats", icon: "event-repeat", href: "/recurring" },
   { title: "Currencies", subtitle: "Currencies your accounts can use", icon: "payments", href: "/currencies" },
   { title: "Archived accounts", subtitle: "Closed accounts and their history", icon: "inventory-2", href: "/archived-accounts" },
+  { title: "Receipt scanning", subtitle: "API key for reading photos", icon: "document-scanner", href: "/scan-settings" },
   { title: "Backup & export", subtitle: "CSV export, backup file, restore", icon: "cloud-upload", href: "/backup" },
 ];
 
 export default function MoreScreen() {
   const router = useRouter();
   const [confirmSample, setConfirmSample] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
 
   return (
     <Screen scroll>
@@ -41,7 +44,7 @@ export default function MoreScreen() {
 
       <SectionHeader title="About" />
       <AppText tone="muted">
-        Ledger {Constants.expoConfig?.version ?? ""}. Your data stays on this phone. Back it up from Backup & export.
+        BillFly {Constants.expoConfig?.version ?? ""}. Your data stays on this phone, except receipt photos you scan, which are sent to Anthropic to be read. Back up from Backup & export.
       </AppText>
 
       {__DEV__ ? (
@@ -68,6 +71,30 @@ export default function MoreScreen() {
               setConfirmSample(false);
             }}
             onCancel={() => setConfirmSample(false)}
+          />
+          <ListRow
+            title="Delete all data"
+            subtitle="Development builds only"
+            icon="delete-forever"
+            ruled
+            onPress={() => setConfirmReset(true)}
+          />
+          <ConfirmDialog
+            open={confirmReset}
+            title="Delete everything?"
+            message="Removes every account, entry, budget and recurring rule, and resets settings. This can't be undone."
+            confirmLabel="Delete"
+            destructive
+            onConfirm={() => {
+              try {
+                resetAllData();
+                notify("All data deleted");
+              } catch (e) {
+                notify(errorMessage(e));
+              }
+              setConfirmReset(false);
+            }}
+            onCancel={() => setConfirmReset(false)}
           />
         </View>
       ) : null}

@@ -1,15 +1,17 @@
 {
   "expo": {
-    "name": "Ledger",
-    "slug": "exp-track",
+    "name": "BillFly",
+    "slug": "billfly",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "exptrack",
+    "scheme": "billfly",
     "userInterfaceStyle": "automatic",
-    "platforms": ["android"],
+    "platforms": [
+      "android"
+    ],
     "android": {
-      "package": "com.exptrack.app",
+      "package": "com.billfly.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#F7F4EE"
@@ -36,7 +38,15 @@
       "expo-font",
       "expo-status-bar",
       "expo-sharing",
-      "@react-native-community/datetimepicker"
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "BillFly uses the camera to scan receipts and bills.",
+          "photosPermission": "BillFly opens your photos to scan a receipt you already took."
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true

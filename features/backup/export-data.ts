@@ -37,7 +37,7 @@ export async function exportCsv(): Promise<number> {
     t.toCurrency?.code,
     t.note,
   ]);
-  await shareText(`ledger-entries-${dayKey(new Date())}.csv`, toCsv([header, ...body]), "text/csv", "Export entries");
+  await shareText(`billfly-entries-${dayKey(new Date())}.csv`, toCsv([header, ...body]), "text/csv", "Export entries");
   return rows.length;
 }
 
@@ -55,5 +55,5 @@ export async function exportBackup() {
     settings: await db.select().from(settings),
   };
   const json = JSON.stringify(data, (_key, value: unknown) => (value instanceof Date ? value.getTime() : value));
-  await shareText(`ledger-backup-${dayKey(new Date())}.json`, json, "application/json", "Save backup");
+  await shareText(`billfly-backup-${dayKey(new Date())}.json`, json, "application/json", "Save backup");
 }

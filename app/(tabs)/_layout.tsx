@@ -30,6 +30,7 @@ function tabIcon(name: IconName) {
 export default function TabsLayout() {
   const palette = usePalette();
   const router = useRouter();
+  const scanButton = () => <IconButton icon="document-scanner" label="Scan receipt" onPress={() => router.push("/scan")} />;
   return (
     <Tabs
       screenOptions={{
@@ -43,8 +44,11 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: palette.background },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: "Overview", tabBarIcon: tabIcon("home") }} />
-      <Tabs.Screen name="transactions" options={{ title: "Entries", tabBarIcon: tabIcon("receipt-long") }} />
+      <Tabs.Screen name="index" options={{ title: "Overview", tabBarIcon: tabIcon("home"), headerRight: scanButton }} />
+      <Tabs.Screen
+        name="transactions"
+        options={{ title: "Entries", tabBarIcon: tabIcon("receipt-long"), headerRight: scanButton }}
+      />
       <Tabs.Screen name="reports" options={{ title: "Reports", tabBarIcon: tabIcon("bar-chart") }} />
       <Tabs.Screen
         name="accounts"

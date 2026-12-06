@@ -2,7 +2,7 @@ import { Stack, useRouter } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 
-import { AppButton, ConfirmDialog, ErrorState, LoadingState, Screen } from "@/components/common";
+import { AppButton, AppText, ConfirmDialog, ErrorState, Icon, LoadingState, Screen } from "@/components/common";
 import type { TransactionKind } from "@/db/schema";
 import { errorMessage } from "@/lib/errors";
 import { minorToInput } from "@/lib/money";
@@ -17,7 +17,12 @@ export type NewTransactionParams = {
   kind?: TransactionKind;
   accountId?: number;
   toAccountId?: number;
+  categoryId?: number;
   amount?: string;
+  occurredAt?: Date;
+  note?: string;
+  /** Shows a reminder to check values the receipt scanner filled in. */
+  fromScan?: boolean;
 };
 
 export function NewTransactionScreen({ params }: { params: NewTransactionParams }) {
@@ -26,14 +31,22 @@ export function NewTransactionScreen({ params }: { params: NewTransactionParams 
     kind: params.kind ?? "expense",
     amount: params.amount ?? "",
     accountId: params.accountId ?? null,
-    categoryId: null,
+    categoryId: params.categoryId ?? null,
     toAccountId: params.toAccountId ?? null,
     toAmount: "",
-    occurredAt: new Date(),
-    note: "",
+    occurredAt: params.occurredAt ?? new Date(),
+    note: params.note ?? "",
   };
   return (
     <Screen scroll>
+      {params.fromScan ? (
+        <View className="flex-row items-center gap-2 pt-4 pb-3" accessibilityLiveRegion="polite">
+          <Icon name="document-scanner" size={18} color="mutedForeground" />
+          <AppText tone="muted" variant="caption" className="flex-1">
+            Filled in from your photo. Check the amount before saving.
+          </AppText>
+        </View>
+      ) : null}
       <TransactionForm
         initial={initial}
         submitLabel="Save entry"

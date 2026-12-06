@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for coding agents working on Ledger, a personal expense tracker for Android built with Expo, expo-router, Drizzle and SQLite.
+Instructions for coding agents working on BillFly, a personal expense tracker for Android built with Expo, expo-router, Drizzle and SQLite.
 
 ## Read first
 

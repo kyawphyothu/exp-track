@@ -11,6 +11,7 @@ const timestamp = z.number().int().transform((ms) => new Date(ms));
 const optionalTimestamp = timestamp.nullable();
 
 export const backupSchema = z.object({
+  // The app was called Ledger when this format shipped; keeping the tag keeps old backups restorable.
   app: z.literal("ledger"),
   version: z.literal(BACKUP_VERSION),
   exportedAt: z.number().int(),

@@ -1,6 +1,6 @@
 # Architecture
 
-Ledger is an offline, single-user expense tracker for Android. All data lives in one SQLite file on the phone. There is no server, no account and no network access.
+BillFly is an offline, single-user expense tracker for Android. All data lives in one SQLite file on the phone. There is no server and no account. The only network access is receipt scanning, which sends a photo to the Claude API when the user asks for it.
 
 ## Layers
 
@@ -79,9 +79,9 @@ An account or category that has entries can only be archived. Archived items dis
 ### Migrations
 
 - `npm run db:generate` runs drizzle-kit and writes SQL plus `drizzle/migrations.js`.
-- `drizzle/0001_seed.sql` is a custom migration that seeds currencies and categories.
+- `drizzle/0001_seed.sql` is a custom migration that seeds currencies and categories; `0002_add-thb.sql` adds THB with `INSERT OR IGNORE`. `db/default-data.ts` mirrors both so the development-only reset (`db/reset-data.ts`) recreates the first-launch state.
 - `db/database-provider.tsx` runs migrations at launch and renders a loading or error screen until they finish, so no query runs against a missing table.
-- The database file is `ledger.db`. The earlier prototype used `exp-track.db` with an incompatible schema; `db/client.ts` deletes that file once.
+- The database file is `ledger.db`, a name kept from before the app was called BillFly so existing data stays put. The earlier prototype used `exp-track.db` with an incompatible schema; `db/client.ts` deletes that file once.
 
 Caveats to remember when writing migrations:
 
@@ -125,9 +125,21 @@ A budget is a monthly limit for one expense category in one currency. Spending i
   }
   ```
 
-  Row fields match the Drizzle schema's camelCase names. Dates are epoch milliseconds.
+  `app` stays `"ledger"` (the app's old name) so earlier backups still restore. Row fields match the Drizzle schema's camelCase names. Dates are epoch milliseconds.
 - **Restore**: the file is validated with zod (`backup-format.ts`) before anything changes. After the user confirms, all tables are cleared and refilled with the original ids in foreign-key order, in one transaction. A bad file leaves current data untouched.
 - If the schema changes, bump `BACKUP_VERSION` and teach `backupSchema` to read the old version.
+
+## Receipt scanning
+
+`features/scan/`:
+
+1. The camera icon in the Overview and Entries headers opens `/scan`. `pick-photo.ts` uses expo-image-picker for the camera or the system photo picker.
+2. `prepare-image.ts` shrinks the photo to at most 1568 px on the long edge and re-encodes it as JPEG.
+3. `read-receipt.ts` sends it to the Claude Messages API (`claude-haiku-5-5`, effort `low`, chosen for cost) with the official `@anthropic-ai/sdk`. Structured outputs (`receipt-schema.ts`, zod) force the reply into `{ isReceipt, kind, total, currencyCode, date, merchant, categoryName }`. The prompt lists the user's currencies and category names. Haiku has no server-side refusal fallback, so a refusal shows "This photo couldn't be read".
+4. `map-receipt.ts` (pure, tested) matches the reply to an active account in that currency and a category by name, rounds the amount to the currency's decimals, and falls back to today for a missing or future date.
+5. The screen replaces itself with `/transaction/new` prefilled with those values and `source=scan`, which shows a reminder to check them. Nothing is saved until the user taps Save.
+
+The API key is the user's own. `api-key-store.ts` keeps it in expo-secure-store (Android Keystore), never in SQLite, so backups and exports can't contain it. `scan-errors.ts` maps API errors to plain messages (out of credit, rejected key, no model access) and shows the API's own reason for anything else; it also refuses Claude subscription tokens and admin keys at save time.
 
 ## Theming
 
@@ -142,4 +154,4 @@ expo-router with typed routes. Five tabs (Overview, Entries, Reports, Accounts, 
 
 ## Testing
 
-`npm test` runs Jest (jest-expo preset) on pure logic: money parsing and formatting, dates, recurrence, CSV, balance math and the backup format. Screens and SQL are checked by running the app.
+`npm test` runs Jest (jest-expo preset) on pure logic: money parsing and formatting, dates, recurrence, CSV, balance math, the backup format and receipt mapping. Screens and SQL are checked by running the app.

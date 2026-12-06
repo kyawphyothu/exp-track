@@ -76,6 +76,8 @@ function App() {
           <Stack.Screen name="currencies/index" options={{ title: "Currencies" }} />
           <Stack.Screen name="currencies/add" options={{ title: "Add currency", presentation: "modal" }} />
           <Stack.Screen name="backup" options={{ title: "Backup & export" }} />
+          <Stack.Screen name="scan" options={{ title: "Scan receipt", presentation: "modal" }} />
+          <Stack.Screen name="scan-settings" options={{ title: "Receipt scanning" }} />
           <Stack.Screen name="+not-found" options={{ title: "Not found" }} />
         </Stack>
         <StatusBar style={scheme === "dark" ? "light" : "dark"} />

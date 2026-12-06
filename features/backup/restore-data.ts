@@ -1,5 +1,6 @@
 import { File } from "expo-file-system";
 
+import { clearAllTables } from "@/db/clear-data";
 import { db } from "@/db/client";
 import { accounts, budgets, categories, currencies, recurringRules, settings, transactions } from "@/db/schema";
 import { UserError } from "@/lib/errors";
@@ -23,7 +24,7 @@ export async function pickBackup(): Promise<Backup | null> {
   try {
     raw = JSON.parse(text);
   } catch {
-    throw new UserError("That file isn't a Ledger backup. Pick a .json file saved from this screen.");
+    throw new UserError("That file isn't a BillFly backup. Pick a .json file saved from this screen.");
   }
   const parsed = backupSchema.safeParse(raw);
   if (!parsed.success) {
@@ -44,13 +45,7 @@ function chunks<T>(rows: T[], size = 300): T[][] {
 /** Replaces everything in one transaction, so a bad file leaves the current data untouched. */
 export function restoreBackup(backup: Backup) {
   db.transaction((tx) => {
-    tx.delete(transactions).run();
-    tx.delete(budgets).run();
-    tx.delete(recurringRules).run();
-    tx.delete(accounts).run();
-    tx.delete(categories).run();
-    tx.delete(currencies).run();
-    tx.delete(settings).run();
+    clearAllTables(tx);
 
     for (const part of chunks(backup.currencies)) tx.insert(currencies).values(part).run();
     for (const part of chunks(backup.categories)) tx.insert(categories).values(part).run();
