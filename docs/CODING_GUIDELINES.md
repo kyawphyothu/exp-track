@@ -56,6 +56,17 @@ Before adding a component, check `components/common/index.ts`. Screens are built
 - Only the add button and bottom sheets are elevated. No gradients, glows or decorative shadows.
 - Use the platform's own patterns: bottom sheets for pickers, the system date picker, the Android share sheet, toasts for confirmations.
 
+## Adding a screen
+
+1. Add the route file in `app/` and render a screen from `features/<feature>/components/`.
+2. Declare it in `app/_layout.tsx` with a helper from `components/navigation/screen-options.tsx`:
+   - `page("Title")` for a page that slides in from the right.
+   - `form("Title")` for a form that slides up.
+   - `fromParams((params) => ...)` when the title depends on the route, such as a name. Pass the name as a `title` param when you navigate, so the header is right from the first frame.
+   - `headerAction(icon, label, href)` for a header button, so it arrives with the header.
+3. Don't set the title or header buttons with `<Stack.Screen>` inside the screen. It renders after loading, so the header changes in front of the user. The one exception is a value only the screen knows, like a name that can change while the page is open.
+4. For a form whose first field should take the keyboard, use `autoFocus` on `MoneyInput`; it waits for the slide to finish. Pickers close the keyboard before they open.
+
 ## Writing UI text
 
 - Plain, short, sentence case. Say what happened or what to do: "Transfer the remaining balance first", not "Error: invalid state".
@@ -70,9 +81,7 @@ Before adding a component, check `components/common/index.ts`. Screens are built
 ## Before you call it done
 
 ```bash
-npm run typecheck
-npm run lint
-npm test
+make check
 ```
 
-All three must pass. Then run the app and use the screen you changed, in light and dark mode.
+It must pass. Then run the app and use the screen you changed, in light and dark mode.

@@ -44,7 +44,8 @@ export function CategoryListScreen() {
     ...(archived.length ? [{ key: "archived", title: "Archived", data: archived }] : []),
   ];
 
-  const open = (c: Category) => router.push({ pathname: "/categories/[id]", params: { id: String(c.id) } });
+  const open = (c: Category) =>
+    router.push({ pathname: "/categories/[id]", params: { id: String(c.id), title: c.name } });
 
   return (
     <Screen>

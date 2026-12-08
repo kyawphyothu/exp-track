@@ -12,6 +12,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 
+import { form, fromParams, headerAction, page, paramString } from "@/components/navigation/screen-options";
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
 import { DatabaseProvider } from "@/db/database-provider";
 import { useRecurringRunner } from "@/features/recurring/use-recurring-runner";
@@ -20,9 +21,6 @@ import { fonts, navigationTheme, palette } from "@/theme/tokens";
 import { useScheme } from "@/theme/use-palette";
 
 SplashScreen.preventAutoHideAsync();
-
-// Forms rise like a sheet; Android ignores presentation alone.
-const formSheet = { presentation: "modal", animation: "slide_from_bottom" } as const;
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -63,26 +61,52 @@ function App() {
           }}
         >
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="transaction/new" options={{ title: "New entry", ...formSheet }} />
-          <Stack.Screen name="transaction/[id]" options={{ title: "Edit entry", ...formSheet }} />
-          <Stack.Screen name="account/new" options={{ title: "New account", ...formSheet }} />
-          <Stack.Screen name="account/[id]/index" options={{ title: "Account" }} />
-          <Stack.Screen name="account/[id]/edit" options={{ title: "Edit account", ...formSheet }} />
-          <Stack.Screen name="archived-accounts" options={{ title: "Archived accounts" }} />
-          <Stack.Screen name="categories/index" options={{ title: "Categories" }} />
-          <Stack.Screen name="categories/new" options={{ title: "New category", ...formSheet }} />
-          <Stack.Screen name="categories/[id]" options={{ title: "Edit category", ...formSheet }} />
-          <Stack.Screen name="budgets/index" options={{ title: "Budgets" }} />
-          <Stack.Screen name="budgets/[id]" options={{ title: "Budget", ...formSheet }} />
-          <Stack.Screen name="recurring/index" options={{ title: "Recurring" }} />
-          <Stack.Screen name="recurring/new" options={{ title: "New recurring entry", ...formSheet }} />
-          <Stack.Screen name="recurring/[id]" options={{ title: "Edit recurring entry", ...formSheet }} />
-          <Stack.Screen name="currencies/index" options={{ title: "Currencies" }} />
-          <Stack.Screen name="currencies/add" options={{ title: "Add currency", ...formSheet }} />
-          <Stack.Screen name="backup" options={{ title: "Backup & export" }} />
-          <Stack.Screen name="scan" options={{ title: "Scan receipt", ...formSheet }} />
-          <Stack.Screen name="scan-settings" options={{ title: "Receipt scanning" }} />
-          <Stack.Screen name="+not-found" options={{ title: "Not found" }} />
+          <Stack.Screen name="transaction/new" options={form("New entry")} />
+          <Stack.Screen name="transaction/[id]" options={form("Edit entry")} />
+          <Stack.Screen name="account/new" options={form("New account")} />
+          <Stack.Screen
+            name="account/[id]/index"
+            options={fromParams((params) =>
+              page(
+                paramString(params, "title") ?? "Account",
+                headerAction("edit", "Edit account", {
+                  pathname: "/account/[id]/edit",
+                  params: { id: paramString(params, "id") ?? "" },
+                }),
+              ),
+            )}
+          />
+          <Stack.Screen name="account/[id]/edit" options={form("Edit account")} />
+          <Stack.Screen name="archived-accounts" options={page("Archived accounts")} />
+          <Stack.Screen name="categories/index" options={page("Categories")} />
+          <Stack.Screen name="categories/new" options={form("New category")} />
+          <Stack.Screen
+            name="categories/[id]"
+            options={fromParams((params) => form(paramString(params, "title") ?? "Edit category"))}
+          />
+          <Stack.Screen
+            name="budgets/index"
+            options={page(
+              "Budgets",
+              headerAction("add", "New budget", { pathname: "/budgets/[id]", params: { id: "new" } }),
+            )}
+          />
+          <Stack.Screen
+            name="budgets/[id]"
+            options={fromParams((params) => form(paramString(params, "id") === "new" ? "New budget" : "Edit budget"))}
+          />
+          <Stack.Screen
+            name="recurring/index"
+            options={page("Recurring", headerAction("add", "New recurring entry", "/recurring/new"))}
+          />
+          <Stack.Screen name="recurring/new" options={form("New recurring entry")} />
+          <Stack.Screen name="recurring/[id]" options={form("Edit recurring entry")} />
+          <Stack.Screen name="currencies/index" options={page("Currencies")} />
+          <Stack.Screen name="currencies/add" options={form("Add currency")} />
+          <Stack.Screen name="backup" options={page("Backup & export")} />
+          <Stack.Screen name="scan" options={form("Scan receipt")} />
+          <Stack.Screen name="scan-settings" options={page("Receipt scanning")} />
+          <Stack.Screen name="+not-found" options={page("Not found")} />
         </Stack>
         <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       </ThemeProvider>

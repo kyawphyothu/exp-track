@@ -19,9 +19,9 @@ export function DefaultCurrencyControl() {
       options={options}
       onChange={(code) => setDefaultCurrencyCode(code).catch((e) => notify(errorMessage(e)))}
       placeholder={currencies.isLoading || current.isLoading ? "Loading" : "Choose a currency"}
-      error={loadError ? "Couldn't load currencies. Close More and open it again." : undefined}
+      error={loadError ? "Couldn't load currencies. Go back and open Currencies again." : undefined}
       hint="Shown first in reports and picked for new accounts and entries."
-      emptyMessage="Add a currency in More, Currencies."
+      emptyMessage="Add a currency first."
     />
   );
 }

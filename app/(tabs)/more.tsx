@@ -1,13 +1,12 @@
 import Constants from "expo-constants";
 import { useRouter, type Href } from "expo-router";
 import { useState } from "react";
-import { View } from "react-native";
+import { Image, View } from "react-native";
 
 import { AppText, ConfirmDialog, ListRow, Screen, SectionHeader, type IconName } from "@/components/common";
 import { resetAllData } from "@/db/reset-data";
 import { loadSampleData } from "@/db/sample-data";
 import { AppearanceControl } from "@/features/settings/components/appearance-control";
-import { DefaultCurrencyControl } from "@/features/settings/components/default-currency-control";
 import { errorMessage } from "@/lib/errors";
 import { notify } from "@/lib/notify";
 
@@ -15,7 +14,7 @@ const LINKS: { title: string; subtitle: string; icon: IconName; href: Href }[] =
   { title: "Categories", subtitle: "Names and icons for income and spending", icon: "category", href: "/categories" },
   { title: "Budgets", subtitle: "Monthly limits per category", icon: "pie-chart-outline", href: "/budgets" },
   { title: "Recurring", subtitle: "Rent, salary and other repeats", icon: "event-repeat", href: "/recurring" },
-  { title: "Currencies", subtitle: "Currencies your accounts can use", icon: "payments", href: "/currencies" },
+  { title: "Currencies", subtitle: "Your currencies and the default one", icon: "payments", href: "/currencies" },
   {
     title: "Archived accounts",
     subtitle: "Closed accounts and their history",
@@ -53,10 +52,16 @@ export default function MoreScreen() {
       <SectionHeader title="Appearance" />
       <AppearanceControl />
 
-      <SectionHeader title="Currency" />
-      <DefaultCurrencyControl />
-
       <SectionHeader title="About" />
+      <View className="flex-row items-center gap-3 pb-3">
+        <Image
+          source={require("@/assets/images/icon.png")}
+          className="w-12 h-12 rounded-[10px]"
+          accessibilityIgnoresInvertColors
+          accessible={false}
+        />
+        <AppText variant="title">BillFly</AppText>
+      </View>
       <AppText tone="muted">
         BillFly {Constants.expoConfig?.version ?? ""}. Your data stays on this phone, except receipt photos you scan,
         which are sent to Anthropic or Google to be read. Back up from Backup & export.

@@ -1,3 +1,4 @@
+import { useRef, type ComponentRef } from "react";
 import { View } from "react-native";
 
 import { Input, InputField } from "@/components/ui/input";
@@ -6,6 +7,7 @@ import { usePalette } from "@/theme/use-palette";
 
 import { AppText } from "./app-text";
 import { FormField } from "./form-field";
+import { useFocusAfterTransition } from "./use-focus-after-transition";
 
 type Props = {
   label: string;
@@ -14,6 +16,7 @@ type Props = {
   symbol?: string;
   error?: string;
   hint?: string;
+  /** Focuses once the screen has finished sliding in. */
   autoFocus?: boolean;
   onSubmitEditing?: () => void;
 };
@@ -21,6 +24,8 @@ type Props = {
 /** Raw text stays in the form; parseAmount converts it to minor units on submit. */
 export function MoneyInput({ label, value, onChangeText, symbol, error, hint, autoFocus, onSubmitEditing }: Props) {
   const palette = usePalette();
+  const input = useRef<ComponentRef<typeof InputField>>(null);
+  useFocusAfterTransition(input, !!autoFocus);
   return (
     <FormField label={label} error={error} hint={hint}>
       <Input isInvalid={!!error} className="min-h-14">
@@ -39,7 +44,7 @@ export function MoneyInput({ label, value, onChangeText, symbol, error, hint, au
           inputMode="decimal"
           placeholder="0"
           placeholderTextColor={palette.mutedForeground}
-          autoFocus={autoFocus}
+          ref={input}
           onSubmitEditing={onSubmitEditing}
           returnKeyType="done"
           style={{ fontFamily: fonts.semibold, fontSize: 22, fontVariant: ["tabular-nums"] }}

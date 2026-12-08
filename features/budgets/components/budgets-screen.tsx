@@ -1,16 +1,8 @@
-import { Stack, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { FlatList, View } from "react-native";
 
-import {
-  EmptyState,
-  ErrorState,
-  IconButton,
-  LoadingState,
-  MonthStepper,
-  Screen,
-  ScreenIntro,
-} from "@/components/common";
+import { EmptyState, ErrorState, LoadingState, MonthStepper, Screen, ScreenIntro } from "@/components/common";
 import { startOfMonth } from "@/lib/dates";
 
 import { useBudgets } from "../use-budgets";
@@ -25,7 +17,6 @@ export function BudgetsScreen() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ headerRight: () => <IconButton icon="add" label="New budget" onPress={add} /> }} />
       <FlatList
         data={data ?? []}
         keyExtractor={(item) => String(item.id)}

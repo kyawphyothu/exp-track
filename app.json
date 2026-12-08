@@ -12,7 +12,7 @@
       "package": "com.billfly.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#F7F4EE"
+        "backgroundColor": "#2F6B4F"
       },
       "edgeToEdgeEnabled": true,
       "softwareKeyboardLayoutMode": "resize"
@@ -25,10 +25,10 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#F7F4EE",
+          "backgroundColor": "#2F6B4F",
           "dark": {
             "image": "./assets/images/splash-icon.png",
-            "backgroundColor": "#161513"
+            "backgroundColor": "#2F6B4F"
           }
         }
       ],

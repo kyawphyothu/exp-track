@@ -1,4 +1,4 @@
-import { Stack, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 
@@ -115,7 +115,6 @@ export function EditTransactionScreen({ id }: { id: number }) {
 
   return (
     <Screen scroll>
-      <Stack.Screen options={{ title: "Edit entry" }} />
       <TransactionForm
         initial={initial}
         submitLabel="Save changes"

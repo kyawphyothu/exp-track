@@ -1,4 +1,4 @@
-import { Stack, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 
@@ -123,7 +123,6 @@ function EditRecurringForm({ rule }: { rule: RuleView }) {
 
   return (
     <Screen scroll>
-      <Stack.Screen options={{ title: "Edit recurring entry" }} />
       {rule.status === "account-archived" ? (
         <AppText tone="expense" className="mb-4">
           An account on this rule is archived, so no new entries are added. Restore the account or pick another one.

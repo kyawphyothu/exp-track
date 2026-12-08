@@ -158,7 +158,7 @@ Keys are the user's own, one per provider. `scan-settings-store.ts` keeps them i
 
 ## Navigation
 
-expo-router with typed routes. Five tabs (Overview, Entries, Reports, Accounts, More) and a stack above them. Forms open as modal stack screens. `app/_layout.tsx` declares every stack screen and its title.
+expo-router with typed routes. Five tabs (Overview, Entries, Reports, Accounts, More) and a stack above them. Forms open as modal stack screens that slide up; pages slide in from the right; tabs cross-fade. `app/_layout.tsx` declares every stack screen, its title and its header buttons through the helpers in `components/navigation/screen-options.tsx`. Titles that show a name come from a `title` param passed with the navigation, so headers never change after the screen loads.
 
 ## Testing
 

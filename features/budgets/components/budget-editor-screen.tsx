@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Stack, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { View } from "react-native";
@@ -84,7 +84,6 @@ function BudgetForm({ budget, initial }: { budget: Budget | null; initial: Budge
 
   return (
     <Screen scroll>
-      <Stack.Screen options={{ title: budget ? "Edit budget" : "New budget" }} />
       <Controller
         control={control}
         name="categoryId"

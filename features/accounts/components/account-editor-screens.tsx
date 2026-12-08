@@ -33,7 +33,7 @@ export function NewAccountScreen() {
         onSubmit={async (values) => {
           const id = await createAccount(values);
           notify("Account created");
-          router.replace({ pathname: "/account/[id]", params: { id: String(id) } });
+          router.replace({ pathname: "/account/[id]", params: { id: String(id), title: values.name } });
         }}
       />
     </Screen>

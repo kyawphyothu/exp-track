@@ -1,5 +1,5 @@
 import { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
-import { Pressable } from "react-native";
+import { Keyboard, Pressable } from "react-native";
 
 import { formatDate, withTimeOf } from "@/lib/dates";
 
@@ -21,6 +21,7 @@ type Props = {
 
 export function DateField({ label, value, onChange, emptyLabel, onClear, minimumDate, maximumDate, error }: Props) {
   const open = () => {
+    Keyboard.dismiss();
     const current = value ?? new Date();
     DateTimePickerAndroid.open({
       value: current,

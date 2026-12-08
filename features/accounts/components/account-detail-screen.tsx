@@ -10,7 +10,6 @@ import {
   ConfirmDialog,
   EmptyState,
   ErrorState,
-  IconButton,
   LoadingState,
   Screen,
   SectionHeader,
@@ -123,18 +122,8 @@ export function AccountDetailScreen({ id }: { id: number }) {
 
   return (
     <Screen>
-      <Stack.Screen
-        options={{
-          title: account.name,
-          headerRight: () => (
-            <IconButton
-              icon="edit"
-              label="Edit account"
-              onPress={() => router.push({ pathname: "/account/[id]/edit", params: { id: String(id) } })}
-            />
-          ),
-        }}
-      />
+      {/* Keeps the header in step after a rename; the first frame uses the title param. */}
+      <Stack.Screen options={{ title: account.name }} />
       <TransactionList
         rows={history.data ?? []}
         perspectiveAccountId={id}

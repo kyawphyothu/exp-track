@@ -1,11 +1,12 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { FlatList } from "react-native";
+import { FlatList, View } from "react-native";
 
 import {
   ConfirmDialog,
   EmptyState,
   ErrorState,
+  GroupLabel,
   IconButton,
   IconTile,
   ListRow,
@@ -14,6 +15,7 @@ import {
   ScreenIntro,
 } from "@/components/common";
 import type { Currency } from "@/db/schema";
+import { DefaultCurrencyControl } from "@/features/settings/components/default-currency-control";
 import { errorMessage } from "@/lib/errors";
 import { notify } from "@/lib/notify";
 
@@ -50,9 +52,19 @@ export function CurrencyListScreen() {
         keyExtractor={(item) => String(item.id)}
         contentContainerClassName="px-4 pb-10"
         ListHeaderComponent={
-          <ScreenIntro>
-            Accounts and budgets can use these currencies. Totals are kept separate for each one.
-          </ScreenIntro>
+          <View>
+            <ScreenIntro>
+              Accounts and budgets can use these currencies. Totals are kept separate for each one.
+            </ScreenIntro>
+            {data?.length ? (
+              <>
+                <View className="pt-2">
+                  <DefaultCurrencyControl />
+                </View>
+                <GroupLabel title="Your currencies" />
+              </>
+            ) : null}
+          </View>
         }
         ListEmptyComponent={
           <EmptyState

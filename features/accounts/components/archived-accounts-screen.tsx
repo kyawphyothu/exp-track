@@ -33,7 +33,9 @@ export function ArchivedAccountsScreen() {
             subtitle={`${item.currency.code} · archived ${item.archivedAt ? formatDate(item.archivedAt) : ""}`}
             icon={ACCOUNT_TYPE_META[item.type].icon}
             showChevron
-            onPress={() => router.push({ pathname: "/account/[id]", params: { id: String(item.id) } })}
+            onPress={() =>
+              router.push({ pathname: "/account/[id]", params: { id: String(item.id), title: item.name } })
+            }
             accessibilityHint="Opens the account to see history or restore it"
           />
         )}

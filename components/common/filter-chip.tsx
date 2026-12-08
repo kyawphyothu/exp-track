@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Keyboard } from "react-native";
 
 import { Chip } from "./chip";
 import { OptionSheet, type SelectOption } from "./option-sheet";
@@ -20,7 +21,10 @@ export function FilterChip<T extends string | number>({ label, value, options, o
       <Chip
         label={selected?.label ?? label}
         selected={!!selected}
-        onPress={() => setOpen(true)}
+        onPress={() => {
+          Keyboard.dismiss();
+          setOpen(true);
+        }}
         onClear={() => onChange(null)}
         accessibilityHint={selected ? undefined : `Filter by ${label.toLowerCase()}`}
       />

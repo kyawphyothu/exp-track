@@ -32,7 +32,7 @@ Where everything lives. For how it works, see `ARCHITECTURE.md`.
 | `categories/index.tsx`, `categories/new.tsx`, `categories/[id].tsx`  | Category list, add (`?kind=income`), edit                                                                                                          |
 | `budgets/index.tsx`, `budgets/[id].tsx`                              | Budget list; `[id]` is `new` or a budget id                                                                                                        |
 | `recurring/index.tsx`, `recurring/new.tsx`, `recurring/[id].tsx`     | Recurring entries                                                                                                                                  |
-| `currencies/index.tsx`, `currencies/add.tsx`                         | Currencies in use; add from the catalog                                                                                                            |
+| `currencies/index.tsx`, `currencies/add.tsx`                         | Currencies in use and the default currency; add from the catalog                                                                                   |
 | `backup.tsx`                                                         | CSV export, backup, restore                                                                                                                        |
 | `scan.tsx`                                                           | Take or choose a receipt photo and read it                                                                                                         |
 | `scan-settings.tsx`                                                  | Pick Claude or Gemini and save or remove its API key                                                                                               |
@@ -58,10 +58,11 @@ Each feature follows the same shape where it applies: `queries.ts` (reads), `mut
 
 ## `components/`
 
-| Path      | What it is                                                                                                                                         |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `common/` | Shared UI used by every feature. Import from `@/components/common`.                                                                                |
-| `ui/`     | gluestack-ui v5 source (actionsheet, alert-dialog, button, input, pressable, text, provider), restyled to the ledger tokens. Wrapped by `common/`. |
+| Path                            | What it is                                                                                                                                         |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `common/`                       | Shared UI used by every feature. Import from `@/components/common`.                                                                                |
+| `navigation/screen-options.tsx` | `page`, `form`, `fromParams` and `headerAction`: how each stack screen in `app/_layout.tsx` slides in and what its header shows.                   |
+| `ui/`                           | gluestack-ui v5 source (actionsheet, alert-dialog, button, input, pressable, text, provider), restyled to the ledger tokens. Wrapped by `common/`. |
 
 ## `db/`
 

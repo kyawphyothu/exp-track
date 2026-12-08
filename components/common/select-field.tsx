@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable } from "react-native";
+import { Keyboard, Pressable } from "react-native";
 
 import { AppText } from "./app-text";
 import { FormField } from "./form-field";
@@ -41,7 +41,10 @@ export function SelectField<T extends string | number>({
   return (
     <FormField label={label} error={error} hint={hint}>
       <Pressable
-        onPress={() => setOpen(true)}
+        onPress={() => {
+          Keyboard.dismiss();
+          setOpen(true);
+        }}
         disabled={disabled}
         accessibilityRole="button"
         accessibilityLabel={`${label}: ${selected?.label ?? placeholder}`}

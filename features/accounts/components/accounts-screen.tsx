@@ -79,7 +79,7 @@ export function AccountsScreen() {
             onPress={() =>
               router.push({
                 pathname: "/account/[id]",
-                params: { id: String(item.id) },
+                params: { id: String(item.id), title: item.name },
               })
             }
             accessibilityHint="Shows balance history and account options"

@@ -1,7 +1,7 @@
-import { Stack, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { FlatList } from "react-native";
 
-import { EmptyState, ErrorState, IconButton, LoadingState, Screen, ScreenIntro } from "@/components/common";
+import { EmptyState, ErrorState, LoadingState, Screen, ScreenIntro } from "@/components/common";
 
 import { useRules } from "../use-recurring";
 import { RuleRow } from "./rule-row";
@@ -13,9 +13,6 @@ export function RecurringScreen() {
 
   return (
     <Screen>
-      <Stack.Screen
-        options={{ headerRight: () => <IconButton icon="add" label="New recurring entry" onPress={add} /> }}
-      />
       <FlatList
         data={data ?? []}
         keyExtractor={(item) => String(item.id)}
