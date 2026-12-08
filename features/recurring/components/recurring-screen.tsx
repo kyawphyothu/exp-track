@@ -1,0 +1,41 @@
+import { useRouter } from "expo-router";
+import { FlatList } from "react-native";
+
+import { EmptyState, ErrorState, LoadingState, Screen, ScreenIntro } from "@/components/common";
+
+import { useRules } from "../use-recurring";
+import { RuleRow } from "./rule-row";
+
+export function RecurringScreen() {
+  const router = useRouter();
+  const { data, error, isLoading, reload } = useRules();
+  const add = () => router.push("/recurring/new");
+
+  return (
+    <Screen>
+      <FlatList
+        data={data ?? []}
+        keyExtractor={(item) => String(item.id)}
+        contentContainerClassName="px-4 pb-10"
+        ListHeaderComponent={
+          data?.length ? <ScreenIntro>Due entries are added when you open the app.</ScreenIntro> : undefined
+        }
+        ListEmptyComponent={
+          isLoading ? (
+            <LoadingState label="Loading recurring entries" />
+          ) : error ? (
+            <ErrorState title="Couldn't load recurring entries" error={error} onRetry={reload} />
+          ) : (
+            <EmptyState
+              icon="event-repeat"
+              title="Nothing repeats yet"
+              message="Rent, salary or a phone plan can be added for you on schedule."
+              action={{ label: "Add recurring entry", onPress: add }}
+            />
+          )
+        }
+        renderItem={({ item }) => <RuleRow rule={item} />}
+      />
+    </Screen>
+  );
+}

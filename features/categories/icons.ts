@@ -1,0 +1,33 @@
+import type { IconName } from "@/components/common";
+
+/** Icons offered when creating a category; each maps to a common spending or income purpose. */
+export const CATEGORY_ICONS: { name: IconName; label: string }[] = [
+  { name: "restaurant", label: "Food" },
+  { name: "local-cafe", label: "Coffee" },
+  { name: "local-grocery-store", label: "Groceries" },
+  { name: "directions-bus", label: "Transit" },
+  { name: "local-gas-station", label: "Fuel" },
+  { name: "local-taxi", label: "Taxi" },
+  { name: "home", label: "Home" },
+  { name: "receipt-long", label: "Bills" },
+  { name: "bolt", label: "Electricity" },
+  { name: "wifi", label: "Internet" },
+  { name: "smartphone", label: "Phone" },
+  { name: "shopping-bag", label: "Shopping" },
+  { name: "checkroom", label: "Clothes" },
+  { name: "local-hospital", label: "Health" },
+  { name: "fitness-center", label: "Fitness" },
+  { name: "school", label: "Education" },
+  { name: "child-care", label: "Family" },
+  { name: "pets", label: "Pets" },
+  { name: "flight", label: "Travel" },
+  { name: "movie", label: "Entertainment" },
+  { name: "card-giftcard", label: "Gifts" },
+  { name: "volunteer-activism", label: "Donations" },
+  { name: "payments", label: "Salary" },
+  { name: "work", label: "Work" },
+  { name: "savings", label: "Savings" },
+  { name: "trending-up", label: "Investments" },
+  { name: "sell", label: "Sales" },
+  { name: "more-horiz", label: "Other" },
+];
