@@ -25,7 +25,7 @@ export function OverviewScreen() {
   const budgets = useBudgets(month);
   const upcoming = useUpcomingRules(3);
 
-  if (accounts.isLoading || monthRows.isLoading) return <LoadingState label="Loading overview" />;
+  if (accounts.isLoading || monthRows.isLoading) return <LoadingState label="Loading" />;
   if (accounts.error)
     return <ErrorState title="Couldn't load your accounts" error={accounts.error} onRetry={accounts.reload} />;
   if (monthRows.error)

@@ -44,7 +44,7 @@ Run `make check` before saying a change is done. The pre-commit hook formats and
 - Source Serif 4 for titles and big totals, IBM Plex Sans for the rest, tabular figures for amounts.
 - Hairline rules between rows. Totals have no underline.
 - Radius 6 on controls, 10 on sheets. Only the add button and sheets are elevated.
-- Motion is the platform default: screen transitions, sheet slide, press feedback.
+- Motion is the platform default: pages slide from the right, forms slide up, tabs cross-fade, press feedback.
 
 Colors live in `global.css` and `theme/tokens.ts`; keep the two in sync. Check contrast for any new pairing (4.5:1 text, 3:1 non-text).
 

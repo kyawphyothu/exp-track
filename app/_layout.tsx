@@ -21,6 +21,9 @@ import { useScheme } from "@/theme/use-palette";
 
 SplashScreen.preventAutoHideAsync();
 
+// Forms rise like a sheet; Android ignores presentation alone.
+const formSheet = { presentation: "modal", animation: "slide_from_bottom" } as const;
+
 export default function RootLayout() {
   const [loaded, error] = useFonts({
     IBMPlexSans_400Regular,
@@ -53,30 +56,31 @@ function App() {
       <ThemeProvider value={navigationTheme(scheme)}>
         <Stack
           screenOptions={{
+            animation: "slide_from_right",
             headerShadowVisible: false,
-            headerTitleStyle: { fontFamily: fonts.serif },
+            headerTitleStyle: { fontFamily: fonts.regular },
             contentStyle: { backgroundColor: palette[scheme].background },
           }}
         >
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="transaction/new" options={{ title: "New entry", presentation: "modal" }} />
-          <Stack.Screen name="transaction/[id]" options={{ title: "Edit entry", presentation: "modal" }} />
-          <Stack.Screen name="account/new" options={{ title: "New account", presentation: "modal" }} />
+          <Stack.Screen name="transaction/new" options={{ title: "New entry", ...formSheet }} />
+          <Stack.Screen name="transaction/[id]" options={{ title: "Edit entry", ...formSheet }} />
+          <Stack.Screen name="account/new" options={{ title: "New account", ...formSheet }} />
           <Stack.Screen name="account/[id]/index" options={{ title: "Account" }} />
-          <Stack.Screen name="account/[id]/edit" options={{ title: "Edit account", presentation: "modal" }} />
+          <Stack.Screen name="account/[id]/edit" options={{ title: "Edit account", ...formSheet }} />
           <Stack.Screen name="archived-accounts" options={{ title: "Archived accounts" }} />
           <Stack.Screen name="categories/index" options={{ title: "Categories" }} />
-          <Stack.Screen name="categories/new" options={{ title: "New category", presentation: "modal" }} />
-          <Stack.Screen name="categories/[id]" options={{ title: "Edit category", presentation: "modal" }} />
+          <Stack.Screen name="categories/new" options={{ title: "New category", ...formSheet }} />
+          <Stack.Screen name="categories/[id]" options={{ title: "Edit category", ...formSheet }} />
           <Stack.Screen name="budgets/index" options={{ title: "Budgets" }} />
-          <Stack.Screen name="budgets/[id]" options={{ title: "Budget", presentation: "modal" }} />
+          <Stack.Screen name="budgets/[id]" options={{ title: "Budget", ...formSheet }} />
           <Stack.Screen name="recurring/index" options={{ title: "Recurring" }} />
-          <Stack.Screen name="recurring/new" options={{ title: "New recurring entry", presentation: "modal" }} />
-          <Stack.Screen name="recurring/[id]" options={{ title: "Edit recurring entry", presentation: "modal" }} />
+          <Stack.Screen name="recurring/new" options={{ title: "New recurring entry", ...formSheet }} />
+          <Stack.Screen name="recurring/[id]" options={{ title: "Edit recurring entry", ...formSheet }} />
           <Stack.Screen name="currencies/index" options={{ title: "Currencies" }} />
-          <Stack.Screen name="currencies/add" options={{ title: "Add currency", presentation: "modal" }} />
+          <Stack.Screen name="currencies/add" options={{ title: "Add currency", ...formSheet }} />
           <Stack.Screen name="backup" options={{ title: "Backup & export" }} />
-          <Stack.Screen name="scan" options={{ title: "Scan receipt", presentation: "modal" }} />
+          <Stack.Screen name="scan" options={{ title: "Scan receipt", ...formSheet }} />
           <Stack.Screen name="scan-settings" options={{ title: "Receipt scanning" }} />
           <Stack.Screen name="+not-found" options={{ title: "Not found" }} />
         </Stack>

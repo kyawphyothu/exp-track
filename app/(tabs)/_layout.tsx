@@ -36,6 +36,7 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
+        animation: "fade",
         headerShadowVisible: false,
         headerTitleStyle: { fontFamily: fonts.serif },
         headerStyle: { backgroundColor: palette.background },

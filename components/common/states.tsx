@@ -1,10 +1,10 @@
-import { ActivityIndicator, View } from "react-native";
-
-import { usePalette } from "@/theme/use-palette";
+import { useEffect, useState } from "react";
+import { View } from "react-native";
 
 import { AppButton } from "./app-button";
 import { AppText } from "./app-text";
 import { Icon, type IconName } from "./icon";
+import { LoadingMark } from "./loading-mark";
 
 type EmptyProps = {
   icon: IconName;
@@ -30,12 +30,26 @@ export function EmptyState({ icon, title, message, action, compact }: EmptyProps
   );
 }
 
+// Most local reads finish well under this, so the spinner only appears when loading is actually slow.
+const LOADING_DELAY_MS = 300;
+
 export function LoadingState({ label }: { label: string }) {
-  const palette = usePalette();
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setVisible(true), LOADING_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!visible) return <View className="flex-1 bg-background" />;
   return (
-    <View className="flex-1 items-center justify-center py-14 bg-background" accessibilityLiveRegion="polite">
-      <ActivityIndicator color={palette.primary} />
-      <AppText tone="muted" className="mt-3">
+    <View
+      className="flex-1 items-center justify-center py-14 bg-background"
+      accessibilityLiveRegion="polite"
+      accessibilityRole="progressbar"
+      accessibilityLabel={label}
+    >
+      <LoadingMark />
+      <AppText tone="muted" className="mt-4">
         {label}
       </AppText>
     </View>
