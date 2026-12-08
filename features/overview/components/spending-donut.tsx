@@ -3,7 +3,7 @@ import Svg, { Circle, G } from "react-native-svg";
 
 import { AppText } from "@/components/common";
 import { formatMoney, type MoneyFormat } from "@/lib/money";
-import { chartPalette } from "@/theme/tokens";
+import { categoryColor, otherColor } from "@/theme/chart-colors";
 import { useScheme } from "@/theme/use-palette";
 
 import { percentLabel, type CategorySpend } from "../category-split";
@@ -20,12 +20,10 @@ type Props = { slices: CategorySpend[]; currency: MoneyFormat };
 /** Where this month's money went, as a ring with a named legend; percentages are printed so color is never the only cue. */
 export function SpendingDonut({ slices, currency }: Props) {
   const scheme = useScheme();
-  const hues = chartPalette[scheme];
   const total = slices.reduce((sum, s) => sum + s.minor, 0);
   if (total <= 0) return null;
 
-  const colorOf = (slice: CategorySpend, i: number) =>
-    slice.other ? hues[hues.length - 1] : hues[i % (hues.length - 1)];
+  const colorOf = (slice: CategorySpend, i: number) => (slice.other ? otherColor(scheme) : categoryColor(scheme, i));
   const gap = slices.length > 1 ? GAP : 0;
   const lengths = slices.map((slice) => (slice.minor / total) * CIRCUMFERENCE);
   const arcs = slices.map((slice, i) => ({

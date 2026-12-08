@@ -6,6 +6,7 @@ import {
   AppText,
   EmptyState,
   ErrorState,
+  GroupLabel,
   ListRow,
   LoadingState,
   Screen,
@@ -68,11 +69,7 @@ export function AccountsScreen() {
             }}
           />
         }
-        renderSectionHeader={({ section }) => (
-          <AppText variant="label" tone="muted" className="pt-6 pb-1" accessibilityRole="header">
-            {section.title}
-          </AppText>
-        )}
+        renderSectionHeader={({ section }) => <GroupLabel title={section.title} />}
         renderItem={({ item }) => (
           <ListRow
             title={item.name}

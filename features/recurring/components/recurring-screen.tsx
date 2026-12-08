@@ -1,7 +1,7 @@
 import { Stack, useRouter } from "expo-router";
-import { FlatList, View } from "react-native";
+import { FlatList } from "react-native";
 
-import { AppText, EmptyState, ErrorState, IconButton, LoadingState, Screen } from "@/components/common";
+import { EmptyState, ErrorState, IconButton, LoadingState, Screen, ScreenIntro } from "@/components/common";
 
 import { useRules } from "../use-recurring";
 import { RuleRow } from "./rule-row";
@@ -21,11 +21,7 @@ export function RecurringScreen() {
         keyExtractor={(item) => String(item.id)}
         contentContainerClassName="px-4 pb-10"
         ListHeaderComponent={
-          data?.length ? (
-            <View className="pt-2 pb-1">
-              <AppText tone="muted">Due entries are added when you open the app.</AppText>
-            </View>
-          ) : undefined
+          data?.length ? <ScreenIntro>Due entries are added when you open the app.</ScreenIntro> : undefined
         }
         ListEmptyComponent={
           isLoading ? (

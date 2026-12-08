@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import { Pressable, View } from "react-native";
 
-import { AppText, Icon, ProgressBar, type IconName } from "@/components/common";
+import { AppText, IconTile, ProgressBar, type IconName } from "@/components/common";
 import { formatMoney, share } from "@/lib/money";
 
 import type { BudgetView } from "../queries";
@@ -28,23 +28,25 @@ export function BudgetRow({ budget }: { budget: BudgetView }) {
       accessibilityHint="Edit or remove this budget"
       className="-mx-4 px-4 active:bg-accent"
     >
-      <View className="py-3 border-b border-border">
-        <View className="flex-row items-center mb-2">
-          <Icon name={budget.category.icon as IconName} size={20} color="mutedForeground" />
-          <AppText className="flex-1 ml-2" numberOfLines={1}>
-            {budget.category.name}
-          </AppText>
-          <AppText variant="label" tone={left < 0 ? "expense" : "muted"} numeric>
-            {status}
+      <View className="flex-row items-center py-3 border-b border-border">
+        <IconTile icon={budget.category.icon as IconName} />
+        <View className="flex-1 ml-3">
+          <View className="flex-row items-center mb-2">
+            <AppText className="flex-1" numberOfLines={1}>
+              {budget.category.name}
+            </AppText>
+            <AppText variant="label" tone={left < 0 ? "expense" : "muted"} numeric>
+              {status}
+            </AppText>
+          </View>
+          <ProgressBar
+            value={ratio}
+            accessibilityLabel={`${Math.round(share(budget.spentMinor, budget.amountMinor) * 100)}% used`}
+          />
+          <AppText variant="caption" tone="muted" className="mt-1" numeric>
+            {spentText} of {limitText}
           </AppText>
         </View>
-        <ProgressBar
-          value={ratio}
-          accessibilityLabel={`${Math.round(share(budget.spentMinor, budget.amountMinor) * 100)}% used`}
-        />
-        <AppText variant="caption" tone="muted" className="mt-1" numeric>
-          {spentText} of {limitText}
-        </AppText>
       </View>
     </Pressable>
   );

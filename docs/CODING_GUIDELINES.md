@@ -23,7 +23,7 @@ How code is written in this repo. Read `docs/ARCHITECTURE.md` first for how the 
 | Pure logic with no React or DB         | `lib/` with a test in `lib/__tests__/`             |
 | Colors and fonts for JS props          | `theme/tokens.ts`                                  |
 
-Before adding a component, check `components/common/index.ts`. Screens are built from those parts: `Screen`, `ListRow`, `AmountText`, `TotalRow`, `SelectField`, `MoneyInput`, `DateField`, `ConfirmDialog`, `EmptyState`, `LoadingState`, `ErrorState` and the rest.
+Before adding a component, check `components/common/index.ts`. Screens are built from those parts: `Screen`, `ListRow`, `AmountText`, `TotalRow`, `SelectField`, `MoneyInput`, `DateField`, `ConfirmDialog`, `EmptyState`, `LoadingState`, `ErrorState`, `IconTile` (the square that leads a row), `GroupLabel` (a small header above a group of rows), `ScreenIntro` (the explanation line at the top of a list screen) and the rest. Category colors in charts come from `categoryColor` in `theme/chart-colors.ts`.
 
 `components/ui/` is gluestack source restyled to the ledger tokens. Feature code doesn't import from it directly; wrap what you need in `components/common/`.
 

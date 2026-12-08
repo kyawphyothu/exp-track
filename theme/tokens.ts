@@ -33,13 +33,6 @@ export const palette = {
   },
 } as const;
 
-// Category hues for charts, checked for colorblind separation on each background.
-// SVG fills need hex, so these have no CSS mirror in global.css. The last slot is "Other".
-export const chartPalette = {
-  light: ["#2F6FB3", "#C9702F", "#14917E", "#A8820C", "#B9548A", "#8A8378"],
-  dark: ["#5089CF", "#CF7A3A", "#23A08A", "#B8902A", "#C86E9C", "#78726A"],
-} as const;
-
 export type ColorScheme = keyof typeof palette;
 export type Palette = (typeof palette)[ColorScheme];
 

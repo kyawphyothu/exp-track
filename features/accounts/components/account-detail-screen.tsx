@@ -4,6 +4,7 @@ import { View } from "react-native";
 
 import {
   AddFab,
+  AmountText,
   AppButton,
   AppText,
   ConfirmDialog,
@@ -12,7 +13,7 @@ import {
   IconButton,
   LoadingState,
   Screen,
-  AmountText,
+  SectionHeader,
 } from "@/components/common";
 import { useTransactions } from "@/features/transactions/use-transactions";
 import { TransactionList } from "@/features/transactions/components/transaction-list";
@@ -116,9 +117,7 @@ export function AccountDetailScreen({ id }: { id: number }) {
         ) : null}
       </View>
 
-      <AppText variant="heading" className="pt-6" accessibilityRole="header">
-        History
-      </AppText>
+      <SectionHeader title="History" className="pt-6" />
     </View>
   );
 

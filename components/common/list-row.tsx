@@ -3,11 +3,14 @@ import { Pressable, View } from "react-native";
 
 import { AppText } from "./app-text";
 import { Icon, type IconName } from "./icon";
+import { IconTile } from "./icon-tile";
 
 type Props = {
   title: string;
   subtitle?: string;
   icon?: IconName;
+  /** A custom tile, such as a currency symbol; takes precedence over icon. */
+  leading?: ReactNode;
   trailing?: ReactNode;
   onPress?: () => void;
   onLongPress?: () => void;
@@ -22,6 +25,7 @@ export function ListRow({
   title,
   subtitle,
   icon,
+  leading,
   trailing,
   onPress,
   onLongPress,
@@ -32,11 +36,7 @@ export function ListRow({
 }: Props) {
   const content = (
     <>
-      {icon ? (
-        <View className="w-10 h-10 rounded-md bg-muted items-center justify-center mr-3">
-          <Icon name={icon} size={20} color="mutedForeground" />
-        </View>
-      ) : null}
+      {leading || icon ? <View className="mr-3">{leading ?? <IconTile icon={icon} />}</View> : null}
       <View className="flex-1 py-3">
         <AppText numberOfLines={1}>{title}</AppText>
         {subtitle ? (

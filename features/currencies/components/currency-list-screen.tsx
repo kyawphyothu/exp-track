@@ -3,14 +3,15 @@ import { useState } from "react";
 import { FlatList } from "react-native";
 
 import {
-  AppText,
   ConfirmDialog,
   EmptyState,
   ErrorState,
   IconButton,
+  IconTile,
   ListRow,
   LoadingState,
   Screen,
+  ScreenIntro,
 } from "@/components/common";
 import type { Currency } from "@/db/schema";
 import { errorMessage } from "@/lib/errors";
@@ -49,9 +50,9 @@ export function CurrencyListScreen() {
         keyExtractor={(item) => String(item.id)}
         contentContainerClassName="px-4 pb-10"
         ListHeaderComponent={
-          <AppText tone="muted" className="py-3">
+          <ScreenIntro>
             Accounts and budgets can use these currencies. Totals are kept separate for each one.
-          </AppText>
+          </ScreenIntro>
         }
         ListEmptyComponent={
           <EmptyState
@@ -65,6 +66,7 @@ export function CurrencyListScreen() {
           <ListRow
             title={item.name}
             subtitle={`${item.code} · ${item.symbol} · ${item.decimals} decimals`}
+            leading={<IconTile label={item.symbol} />}
             trailing={
               <IconButton
                 icon="delete-outline"

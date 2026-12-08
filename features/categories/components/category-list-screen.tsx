@@ -3,15 +3,15 @@ import { useState } from "react";
 import { SectionList, View } from "react-native";
 
 import {
-  AppText,
   EmptyState,
   ErrorState,
+  GroupLabel,
   IconButton,
+  type IconName,
   ListRow,
   LoadingState,
   Screen,
   SegmentedControl,
-  type IconName,
 } from "@/components/common";
 import type { Category, CategoryKind } from "@/db/schema";
 
@@ -69,11 +69,7 @@ export function CategoryListScreen() {
           contentContainerClassName="px-4 pb-10"
           stickySectionHeadersEnabled={false}
           renderSectionHeader={({ section }) =>
-            section.title ? (
-              <AppText variant="label" tone="muted" className="pt-6 pb-1">
-                {section.title}: hidden from pickers, history kept
-              </AppText>
-            ) : null
+            section.title ? <GroupLabel title={`${section.title}: hidden from pickers, history kept`} /> : null
           }
           ListEmptyComponent={
             <EmptyState

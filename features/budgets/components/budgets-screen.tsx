@@ -2,7 +2,15 @@ import { Stack, useRouter } from "expo-router";
 import { useState } from "react";
 import { FlatList, View } from "react-native";
 
-import { AppText, EmptyState, ErrorState, IconButton, LoadingState, MonthStepper, Screen } from "@/components/common";
+import {
+  EmptyState,
+  ErrorState,
+  IconButton,
+  LoadingState,
+  MonthStepper,
+  Screen,
+  ScreenIntro,
+} from "@/components/common";
 import { startOfMonth } from "@/lib/dates";
 
 import { useBudgets } from "../use-budgets";
@@ -23,11 +31,11 @@ export function BudgetsScreen() {
         keyExtractor={(item) => String(item.id)}
         contentContainerClassName="px-4 pb-10"
         ListHeaderComponent={
-          <View className="pt-2 pb-2">
+          <View className="pt-2">
             <MonthStepper month={month} onChange={setMonth} />
-            <AppText tone="muted" className="mt-1">
+            <ScreenIntro>
               Monthly limits per category. Spending counts expenses in the budget&apos;s currency.
-            </AppText>
+            </ScreenIntro>
           </View>
         }
         ListEmptyComponent={
